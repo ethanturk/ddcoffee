@@ -144,7 +144,11 @@
         "pick_up_available_at_html": "<span class=\"color-foreground\">{{ location_name }}</span>での受取が可能です。",
         "pick_up_unavailable_at_html": "<span class=\"color-foreground\">{{ location_name }}</span>での受取は現在できません。",
         "unavailable": "受取状況を読み込めませんでした",
-        "refresh": "更新"
+        "refresh": "更新",
+        "in_stock_at_html": "<span class=\"color-foreground\">{{ location_name }}</span>に在庫あり",
+        "in_stock_in_store": "ストアに在庫あり",
+        "in_store_only": "このストアでは店頭で購入できます。受取には対応していません。",
+        "also_sold_in_store": "ストアの店頭でも購入できます"
       },
       "media": {
         "open_media": "モーダルでメディア ({{ index }}) を開く",
@@ -282,6 +286,8 @@
       "note": "注文に関する特別な指示・備考",
       "checkout": "購入手続きに進む",
       "empty": "カートの中身が空です",
+      "product_disclosure": "商品の開示情報",
+      "product_disclosures": "商品の開示情報",
       "cart_error": "カートをアップデートするときにエラーが発生しました。もう一度お試しください。",
       "cart_quantity_error_html": "このアイテムは{{ quantity }}個しかカートに追加することができません。",
       "headings": {
@@ -391,7 +397,6 @@
       "view_addresses": "住所を確認",
       "return": "アカウントの詳細に戻る"
     },
-    "account_fallback": "アカウント",
     "activate_account": {
       "title": "アカウントを有効にする",
       "subtext": "パスワードを作成してアカウントを有効にしてください。",

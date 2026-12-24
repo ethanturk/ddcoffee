@@ -143,7 +143,11 @@
         "pick_up_available_at_html": "รับสินค้าด้วยตนเองได้ที่ <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "การรับสินค้าด้วยตนเองที่ <span class=\"color-foreground\">{{ location_name }}</span> ยังไม่พร้อมให้บริการในขณะนี้",
         "unavailable": "ไม่สามารถโหลดความพร้อมในการรับสินค้าด้วยตนเองได้",
-        "refresh": "รีเฟรช"
+        "refresh": "รีเฟรช",
+        "in_stock_at_html": "มีสินค้าในสต็อกที่<span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "มีสินค้าในสต็อกที่ร้านค้า",
+        "in_store_only": "ซื้อสินค้าได้โดยตรงที่ร้านค้านี้ แต่ไม่มีบริการรับสินค้าที่นี่",
+        "also_sold_in_store": "มีจำหน่ายที่ร้านค้าด้วย คุณสามารถซื้อสินค้านี้ได้โดยตรงที่นี่"
       },
       "media": {
         "open_media": "เปิดสื่อ {{ index }} ในโมดอล",
@@ -282,6 +286,8 @@
       "note": "คำแนะนำพิเศษสำหรับคำสั่งซื้อ",
       "checkout": "ชำระเงิน",
       "empty": "ตะกร้าสินค้าของคุณว่างอยู่",
+      "product_disclosure": "ข้อมูลชี้แจงสินค้า",
+      "product_disclosures": "ข้อมูลชี้แจงสินค้า",
       "cart_error": "เกิดข้อผิดพลาดระหว่างการอัปเดตตะกร้าสินค้าของคุณ โปรดลองอีกครั้ง",
       "cart_quantity_error_html": "คุณสามารถเพิ่มรายการนี้ {{ quantity }} รายการลงในตะกร้าสินค้าของคุณเท่านั้น",
       "headings": {
@@ -391,7 +397,6 @@
       "view_addresses": "ดูที่อยู่",
       "return": "กลับไปที่รายละเอียดบัญชีผู้ใช้"
     },
-    "account_fallback": "บัญชี",
     "activate_account": {
       "title": "เปิดใช้งานบัญชีผู้ใช้",
       "subtext": "สร้างรหัสผ่านเพื่อเปิดใช้งานบัญชีของคุณ",

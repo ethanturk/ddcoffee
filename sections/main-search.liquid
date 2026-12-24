@@ -220,8 +220,7 @@
                 results: search,
                 enable_filtering: section.settings.enable_filtering,
                 enable_sorting: section.settings.enable_sorting,
-                filter_type: section.settings.filter_type,
-                paginate: paginate
+                filter_type: section.settings.filter_type
               %}
             </aside>
           {%- endif -%}
@@ -280,7 +279,8 @@
                           show_vendor: section.settings.show_vendor,
                           show_rating: section.settings.show_rating,
                           lazy_load: lazy_load,
-                          skip_styles: skip_card_product_styles
+                          skip_styles: skip_card_product_styles,
+                          product_view_context: 'search'
                         %}
                         {%- assign skip_card_product_styles = true -%}
                       {%- when 'article' -%}

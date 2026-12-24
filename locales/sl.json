@@ -146,7 +146,11 @@
         "pick_up_available_at_html": "Prevzem je mogoč na prevzemnem mestu <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Na prevzemnem mestu <span class=\"color-foreground\">{{ location_name }}</span> osebni prevzem trenutno ni mogoč",
         "unavailable": "Podatka o razpoložljivosti osebnega prevzema ni mogoče naložiti",
-        "refresh": "Osveži"
+        "refresh": "Osveži",
+        "in_stock_at_html": "Na zalogi na lokaciji <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "Na zalogi v trgovini",
+        "in_store_only": "Nakup opravite osebno v tej trgovini. Prevzem tukaj ni na voljo.",
+        "also_sold_in_store": "Na prodaj tudi v trgovini, kjer lahko izdelek kupite osebno"
       },
       "media": {
         "open_media": "Predstavnostne vsebine {{ index }} odprite v modalnem načinu",
@@ -302,6 +306,8 @@
       "note": "Posebna navodila za naročilo",
       "checkout": "Zaključi nakup",
       "empty": "Vaša košarica je prazna",
+      "product_disclosure": "Razkritje o izdelku",
+      "product_disclosures": "Razkritja o izdelku",
       "cart_error": "Pri posodabljanju vaše košarice je prišlo do napake. Poskusite znova.",
       "cart_quantity_error_html": "V košarico lahko dodate največ toliko tovrstnih izdelkov: {{ quantity }}.",
       "update": "Posodobitev",
@@ -415,7 +421,6 @@
       "view_addresses": "Prikaži naslove",
       "return": "Nazaj na podatke o računu"
     },
-    "account_fallback": "Račun",
     "log_in": "Prijava",
     "log_out": "Odjava",
     "activate_account": {

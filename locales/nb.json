@@ -143,7 +143,11 @@
         "pick_up_available_at_html": "Henting tilgjengelig hos <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Henting er for øyeblikket ikke tilgjengelig hos <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Kunne ikke laste inn hentetilgjengelighet",
-        "refresh": "Oppdater"
+        "refresh": "Oppdater",
+        "in_stock_at_html": "På lager hos <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "På lager i butikken",
+        "in_store_only": "Besøk denne butikken for å kjøpe varen. Henting tilbys ikke her.",
+        "also_sold_in_store": "Selges også i butikk – du kan komme hit og kjøpe varen"
       },
       "media": {
         "open_media": "Åpne medie {{ index }} i modal",
@@ -282,6 +286,8 @@
       "note": "Spesielle instruksjoner for bestillingen",
       "checkout": "Kasse",
       "empty": "Handlekurven din er tom",
+      "product_disclosure": "Produktopplysning",
+      "product_disclosures": "Produktopplysninger",
       "cart_error": "Det oppstod en feil under oppdateringen av handlekurven din. Prøv på nytt.",
       "cart_quantity_error_html": "Du kan bare legge {{ quantity }} av denne varen i handlekurven.",
       "headings": {
@@ -391,7 +397,6 @@
       "view_addresses": "Vis adresser",
       "return": "Gå tilbake til kontodetaljer"
     },
-    "account_fallback": "Konto",
     "activate_account": {
       "title": "Aktiver konto",
       "subtext": "Opprett passordet ditt for å aktivere kontoen.",

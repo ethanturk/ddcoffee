@@ -143,7 +143,11 @@
         "pick_up_available_at_html": "Възможност за взимане от <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "В момента няма възможност за взимане от <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Не може да се зареди възможността за взимане",
-        "refresh": "Обнови"
+        "refresh": "Обнови",
+        "in_stock_at_html": "В наличност в <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "В наличност в магазина",
+        "in_store_only": "Купете на място в този магазин. Тук не се предлага получаване на поръчки.",
+        "also_sold_in_store": "Продава се и в магазина — можете да го купите тук на място"
       },
       "media": {
         "open_media": "Отваряне на мултимедия {{ index }} в модален елемент",
@@ -281,6 +285,8 @@
       "remove_title": "Премахване на {{ title }}",
       "checkout": "Преминаване към плащане",
       "empty": "Количката ви е празна.",
+      "product_disclosure": "Оповестяване за продукта",
+      "product_disclosures": "Оповестявания за продукта",
       "cart_error": "При актуализирането на количката ви възникна грешка. Опитайте отново.",
       "cart_quantity_error_html": "Можете да добавите само {{ quantity }} броя от този артикул в количката си.",
       "headings": {
@@ -385,7 +391,6 @@
     "country_results_count": "Открити са {{ count }} страни/региона"
   },
   "customer": {
-    "account_fallback": "Профил",
     "activate_account": {
       "subtext": "Създайте парола, за да активирате профила си.",
       "password": "Парола",

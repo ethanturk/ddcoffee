@@ -143,7 +143,11 @@
         "pick_up_available_at_html": "Teslim alım <span class=\"color-foreground\">{{ location_name }}</span> konumunda kullanılabilir",
         "pick_up_unavailable_at_html": "Teslim alım <span class=\"color-foreground\">{{ location_name }}</span> konumunda şu anda kullanılamıyor",
         "unavailable": "Teslim alım stok durumu yüklenemedi",
-        "refresh": "Yenile"
+        "refresh": "Yenile",
+        "in_stock_at_html": "<span class=\"color-foreground\">{{ location_name }}</span> konumunda stokta",
+        "in_stock_in_store": "Mağazada stokta var",
+        "in_store_only": "Bu mağazaya gelerek satın alın. Burada teslim alım hizmeti sunulmuyor.",
+        "also_sold_in_store": "Mağazada da satılıyor. Mağazaya gelerek satın alabilirsiniz"
       },
       "media": {
         "open_media": "Medya {{ index }} modda oynatın",
@@ -282,6 +286,8 @@
       "note": "Siparişe özel talimatlar",
       "checkout": "Ödeme",
       "empty": "Sepetiniz boş",
+      "product_disclosure": "Ürün bildirimi",
+      "product_disclosures": "Ürün bildirimleri",
       "cart_error": "Sepetiniz güncellenirken bir hata oluştu. Lütfen tekrar deneyin.",
       "cart_quantity_error_html": "Sepetinize bu üründen yalnızca {{ quantity }} adet ekleyebilirsiniz.",
       "headings": {
@@ -391,7 +397,6 @@
       "view_addresses": "Adresi görüntüle",
       "return": "Hesap bilgilerine geri dön"
     },
-    "account_fallback": "Hesap",
     "activate_account": {
       "title": "Hesabı etkinleştirin",
       "subtext": "Hesabınızı etkinleştirmek için parolanızı oluşturun.",

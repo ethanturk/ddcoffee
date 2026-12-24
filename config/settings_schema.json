@@ -2,7 +2,7 @@
   {
     "name": "theme_info",
     "theme_name": "Dawn",
-    "theme_version": "15.4.1",
+    "theme_version": "16.2.0",
     "theme_author": "Shopify",
     "theme_documentation_url": "https://help.shopify.com/manual/online-store/themes",
     "theme_support_url": "https://support.shopify.com/"
@@ -1453,6 +1453,21 @@
     ]
   },
   {
+    "name": "t:settings_schema.customer_accounts.name",
+    "settings": [
+      {
+        "type": "paragraph",
+        "content": "t:settings_schema.customer_accounts.settings.paragraph.content"
+      },
+      {
+        "type": "link_list",
+        "id": "customer_account_menu",
+        "default": "customer-account-main-menu",
+        "label": "t:settings_schema.customer_accounts.settings.customer_account_menu.label"
+      }
+    ]
+  },
+  {
     "name": "Cart drawer",
     "settings": [
       {
@@ -1470,7 +1485,7 @@
         "id": "cart_shipping_threshold",
         "label": "Free shipping threshold (in store currency, no symbol)",
         "default": 50,
-        "info": "Must be kept in sync with your actual shipping config in Settings \u2192 Shipping."
+        "info": "Must be kept in sync with your actual shipping config in Settings → Shipping."
       },
       {
         "type": "header",
@@ -1500,7 +1515,7 @@
       },
       {
         "type": "paragraph",
-        "content": "These values mirror what's configured in Settings \u2192 Shipping and delivery \u2192 Estimated delivery dates (Manual). Keep them in sync so the cart shows the same date range customers see at checkout."
+        "content": "These values mirror what's configured in Settings → Shipping and delivery → Estimated delivery dates (Manual). Keep them in sync so the cart shows the same date range customers see at checkout."
       },
       {
         "type": "range",

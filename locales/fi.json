@@ -143,7 +143,11 @@
         "pick_up_available_at_html": "Nouto saatavilla paikassa <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Nouto ei ole tällä hetkellä saatavilla paikassa <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Noudon saatavuutta ei voitu ladata",
-        "refresh": "Päivitä"
+        "refresh": "Päivitä",
+        "in_stock_at_html": "Varastossa sijainnissa <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "Kaupan varastossa",
+        "in_store_only": "Osta paikan päällä tästä kaupasta. Kauppa ei tarjoa noutoa.",
+        "also_sold_in_store": "Myydään myös kaupassa – voit ostaa tämän paikan päällä"
       },
       "media": {
         "open_media": "Avaa aineisto {{ index }} modaalisessa ikkunassa",
@@ -282,6 +286,8 @@
       "note": "Tilauksen erityisohjeet",
       "checkout": "Kassa",
       "empty": "Ostoskorisi on tyhjä",
+      "product_disclosure": "Tuoteilmoitus",
+      "product_disclosures": "Tuoteilmoitukset",
       "cart_error": "Ostoskorisi päivityksessä tapahtui virhe. Yritä uudelleen.",
       "cart_quantity_error_html": "Voit lisätä ostoskoriisi vain {{ quantity }} kappaletta tätä tuotetta.",
       "headings": {
@@ -391,7 +397,6 @@
       "view_addresses": "Näytä osoitteet",
       "return": "Palaa tilin tietoihin"
     },
-    "account_fallback": "Tili",
     "activate_account": {
       "title": "Aktivoi tili",
       "subtext": "Aktivoi tili luomalla salasana.",

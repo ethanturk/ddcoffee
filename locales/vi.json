@@ -144,7 +144,11 @@
         "pick_up_available_at_html": "Có thể nhận hàng tại <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Hiện chưa thể nhận hàng tại <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Không thể tải khả năng nhận hàng tại cửa hàng",
-        "refresh": "Làm mới"
+        "refresh": "Làm mới",
+        "in_stock_at_html": "Còn hàng tại <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "Còn hàng tại cửa hàng",
+        "in_store_only": "Mua trực tiếp tại cửa hàng này. Cửa hàng không hỗ trợ lấy hàng.",
+        "also_sold_in_store": "Cũng có bán tại cửa hàng – có thể mua trực tiếp tại đây"
       },
       "media": {
         "open_media": "Mở phương tiện {{ index }} trong hộp tương tác",
@@ -282,6 +286,8 @@
       "note": "Hướng dẫn đặc biệt của đơn hàng",
       "checkout": "Thanh toán",
       "empty": "Giỏ hàng của bạn đang trống",
+      "product_disclosure": "Thông tin công bố sản phẩm",
+      "product_disclosures": "Thông tin công bố sản phẩm",
       "cart_error": "Đã xảy ra lỗi khi cập nhật giỏ hàng. Vui lòng thử lại.",
       "cart_quantity_error_html": "Bạn chỉ có thể thêm {{ quantity }} mặt hàng này vào giỏ hàng.",
       "headings": {
@@ -391,7 +397,6 @@
       "view_addresses": "Xem địa chỉ",
       "return": "Quay lại Chi tiết tài khoản"
     },
-    "account_fallback": "Tài khoản",
     "activate_account": {
       "title": "Kích hoạt tài khoản",
       "subtext": "Tạo mật khẩu để kích hoạt tài khoản.",

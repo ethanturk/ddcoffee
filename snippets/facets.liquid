@@ -1,16 +1,15 @@
-{% comment %}
-  Renders facets (filtering and sorting)
+{% doc %}
+  Renders filtering and sorting controls for a collection or search results page.
 
-  Accepts:
-  - results: {Object} Collection or Search object
-  - enable_filtering: {Boolean} Show filtering when true
-  - enable_sorting: {Boolean} Show sorting when true
-  - filter_type: {String} Type of filter
-  - paginate: {Object}
+  @param {object} results - The collection or search object whose filters, sort options, and counts are displayed.
+  @param {boolean} enable_filtering - Whether to show filtering controls.
+  @param {boolean} enable_sorting - Whether to show sorting controls.
+  @param {string} filter_type - The filter layout. Allowed values are `horizontal`, `vertical`, and `drawer`.
+  @param {object} [section] - The current section context, supplied implicitly when rendered from a section and used to namespace filter controls.
 
-  Usage:
-  {% render 'facets', results: collection, enable_filtering: true, enable_sorting: true, filter_type: 'vertical', paginate: paginate %}
-{% endcomment %}
+  @example
+  {% render 'facets', results: collection, enable_filtering: true, enable_sorting: true, filter_type: 'vertical' %}
+{% enddoc %}
 
 {{ 'component-show-more.css' | asset_url | stylesheet_tag }}
 {{ 'component-swatch-input.css' | asset_url | stylesheet_tag }}
@@ -28,7 +27,12 @@
   endif
 -%}
 
-<div class="facets-container{% if filter_type == 'drawer' %} facets-container-drawer{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}">
+<div
+  class="facets-container{% if filter_type == 'drawer' %} facets-container-drawer{% endif %}{% if settings.animations_reveal_on_scroll %} scroll-trigger animate--fade-in{% endif %}"
+  data-collection-id="{{ results.id }}"
+  data-collection-handle="{{ results.handle }}"
+  data-template="{{ template.name }}"
+>
   {%- if filter_type == 'vertical' or filter_type == 'horizontal' -%}
     <facet-filters-form class="facets small-hide">
       <form
@@ -720,7 +724,7 @@
                 <div
                   id="Details-Mobile-SortBy-{{ section.id }}"
                   class="mobile-facets__details js-filter{% if filter_type == 'drawer' %} medium-hide large-up-hide{% endif %}"
-                  data-index="mobile-{{ forloop.index }}"
+                  data-index="mobile-"
                 >
                   <div class="mobile-facets__summary">
                     <div class="mobile-facets__sort">
@@ -873,7 +877,11 @@
     role="status"
   >
     <h2 class="product-count__text text-body">
-      <span id="ProductCount">
+      <span
+        id="ProductCount"
+        data-product-count="{{ results.products_count | default: results.results_count }}"
+        data-total-count="{{ results.all_products_count | default: results.products_count | default: results.results_count }}"
+      >
         {%- if results.results_count -%}
           {{ 'templates.search.results_with_count' | t: terms: results.terms, count: results.results_count }}
         {%- elsif results.products_count == results.all_products_count -%}

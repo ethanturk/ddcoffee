@@ -144,7 +144,11 @@
         "pick_up_available_at_html": "Retiro disponible en <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Retiro no disponible actualmente en <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "No se pudo cargar la disponibilidad de retiro",
-        "refresh": "Actualizar"
+        "refresh": "Actualizar",
+        "in_stock_at_html": "Disponible en <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "Hay existencias en la tienda",
+        "in_store_only": "Compra en persona en esta tienda. Aquí no se ofrece retiro.",
+        "also_sold_in_store": "También se vende en la tienda: puedes comprarlo aquí en persona"
       },
       "media": {
         "open_media": "Abrir elemento multimedia {{ index }} en una ventana modal",
@@ -292,6 +296,8 @@
       "note": "Instrucciones especiales del pedido",
       "checkout": "Pagar pedido",
       "empty": "Tu carrito esta vacío",
+      "product_disclosure": "Aviso sobre el producto",
+      "product_disclosures": "Avisos sobre el producto",
       "cart_error": "Hubo un error al actualizar tu carrito de compra. Inténtalo de nuevo.",
       "cart_quantity_error_html": "Solo puedes agregar {{ quantity }} de este artículo a tu carrito.",
       "headings": {
@@ -403,7 +409,6 @@
       "view_addresses": "Ver direcciones",
       "return": "Regresar a detalles de la cuenta"
     },
-    "account_fallback": "Cuenta",
     "activate_account": {
       "title": "Activar cuenta",
       "subtext": "Crea tu contraseña para activar tu cuenta.",

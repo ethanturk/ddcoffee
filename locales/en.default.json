@@ -158,7 +158,11 @@
         "pick_up_available_at_html": "Pickup available at <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Pickup currently unavailable at <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Couldn't load pickup availability",
-        "refresh": "Refresh"
+        "refresh": "Refresh",
+        "in_stock_at_html": "In stock at <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "In stock in store",
+        "in_store_only": "Buy in person at this store. Pickup isn't offered here.",
+        "also_sold_in_store": "Also sold in store — you can buy this here in person"
       },
       "price": {
         "from_price_html": "From {{ price }}",
@@ -292,6 +296,8 @@
       "note": "Order special instructions",
       "checkout": "Check out",
       "empty": "Your cart is empty",
+      "product_disclosure": "Product disclosure",
+      "product_disclosures": "Product disclosures",
       "cart_error": "There was an error while updating your cart. Please try again.",
       "cart_quantity_error_html": "You can only add {{ quantity }} of this item to your cart.",
       "duties_and_taxes_included_shipping_at_checkout_with_policy_html": "Duties and taxes included. Discounts and <a href=\"{{ link }}\">shipping</a> calculated at checkout.",
@@ -392,7 +398,6 @@
       "view_addresses": "View addresses",
       "return": "Return to Account details"
     },
-    "account_fallback": "Account",
     "activate_account": {
       "title": "Activate account",
       "subtext": "Create your password to activate your account.",

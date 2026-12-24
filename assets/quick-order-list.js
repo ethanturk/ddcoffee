@@ -99,10 +99,6 @@ if (!customElements.get('quick-order-list')) {
         return this.querySelector('.pagination-wrapper')?.dataset?.page ?? '1';
       }
 
-      get cartVariantsForProduct() {
-        return JSON.parse(this.querySelector('[data-cart-contents]')?.innerHTML || '[]');
-      }
-
       onChange(event) {
         const inputValue = parseInt(event.target.value);
         this.cleanErrorMessageOnType(event);
@@ -198,6 +194,7 @@ if (!customElements.get('quick-order-list')) {
         const { items, sections } = parsedState;
 
         this.getSectionsToRender().forEach(({ id, selector, section }) => {
+          if (!sections?.[section]) return;
           const sectionElement = document.getElementById(id);
           if (!sectionElement) return;
 
@@ -323,25 +320,20 @@ if (!customElements.get('quick-order-list')) {
         this.allInputsArray[nextIndex]?.select();
       }
 
-      updateMultipleQty(items) {
+      updateMultipleQty(items, { removeAll = false } = {}) {
         if (this.queue.length == 0) this.hasPendingQuantityUpdate = false;
 
         this.toggleLoading(true);
         const url = this.dataset.url || window.location.pathname;
-
-        const body = JSON.stringify({
-          updates: items,
-          sections: this.getSectionsToRender().map(({ section }) => section),
-          sections_url: `${url}?page=${this.currentPage}`,
-        });
+        const sections = this.getSectionsToRender().map(({ section }) => section);
 
         this.updateMessage();
         this.setErrorMessage();
 
-        fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } })
-          .then((response) => response.text())
-          .then(async (state) => {
-            const parsedState = JSON.parse(state);
+        return this.updateCart(items, sections, `${url}?page=${this.currentPage}`, {
+          removeProductId: removeAll ? this.dataset.productId : undefined,
+        })
+          .then((parsedState) => {
             this.renderSections(parsedState);
             publish(PUB_SUB_EVENTS.cartUpdate, {
               source: this.id,
@@ -349,8 +341,12 @@ if (!customElements.get('quick-order-list')) {
             });
           })
           .catch((e) => {
-            console.error(e);
-            this.setErrorMessage(window.cartStrings.error);
+            if (e.code !== 'INVALID') console.error(e);
+            this.dispatchCartErrorEvent(
+              e.code === 'INVALID' ? e.message : window.cartStrings.error,
+              e.code || 'SERVICE_UNAVAILABLE'
+            );
+            this.setErrorMessage(e.code === 'INVALID' ? e.message : window.cartStrings.error);
           })
           .finally(() => {
             this.queue.length === 0 && this.toggleLoading(false);
@@ -459,12 +455,7 @@ if (!customElements.get('quick-order-list-remove-all-button')) {
           if (this.dataset.action === this.actions.confirm) {
             this.toggleConfirmation(false, true);
           } else if (this.dataset.action === this.actions.remove) {
-            const items = this.quickOrderList.cartVariantsForProduct.reduce(
-              (acc, variantId) => ({ ...acc, [variantId]: 0 }),
-              {}
-            );
-
-            this.quickOrderList.updateMultipleQty(items);
+            this.quickOrderList.updateMultipleQty({}, { removeAll: true });
             this.toggleConfirmation(true, false);
           } else if (this.dataset.action === this.actions.cancel) {
             this.toggleConfirmation(true, false);

@@ -144,7 +144,11 @@
         "pick_up_available_at_html": "可提供 <span class=\"color-foreground\">{{ location_name }}</span> 的取貨服務",
         "pick_up_unavailable_at_html": "目前無法提供 <span class=\"color-foreground\">{{ location_name }}</span> 的取貨服務",
         "unavailable": "無法載入取貨服務供應情況",
-        "refresh": "重新整理"
+        "refresh": "重新整理",
+        "in_stock_at_html": "<span class=\"color-foreground\">{{ location_name }}</span> 有庫存",
+        "in_stock_in_store": "商店有庫存",
+        "in_store_only": "請親至這間商店購買。此處不提供取貨服務。",
+        "also_sold_in_store": "商店也有販售，可親至此處購買"
       },
       "media": {
         "open_media": "在互動視窗中開啟多媒體檔案 {{ index }}",
@@ -282,6 +286,8 @@
       "note": "訂單特別指示",
       "checkout": "結帳",
       "empty": "您的購物車是空的",
+      "product_disclosure": "商品揭露資訊",
+      "product_disclosures": "商品揭露資訊",
       "cart_error": "更新購物車時發生錯誤。請再試一次。",
       "cart_quantity_error_html": "您只能將 {{ quantity }} 項商品加入您的購物車。",
       "headings": {
@@ -391,7 +397,6 @@
       "view_addresses": "查看地址",
       "return": "返回帳號詳細資訊"
     },
-    "account_fallback": "帳號",
     "activate_account": {
       "title": "啟用帳號",
       "subtext": "建立密碼以啟用帳戶。",

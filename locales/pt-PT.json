@@ -145,7 +145,11 @@
         "pick_up_available_at_html": "Recolha disponível em <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Recolha atualmente indisponível em <span class=\"color-foreground\">{{ location_name }}</span>",
         "unavailable": "Não foi possível carregar a disponibilidade de recolha",
-        "refresh": "Atualizar"
+        "refresh": "Atualizar",
+        "in_stock_at_html": "Em stock em <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "Em stock na loja",
+        "in_store_only": "Compre presencialmente nesta loja. A recolha não está disponível aqui.",
+        "also_sold_in_store": "Também à venda na loja, onde pode comprar este artigo presencialmente"
       },
       "media": {
         "open_media": "Abrir conteúdo multimédia {{ index }} em modal",
@@ -292,6 +296,8 @@
       "note": "Instruções especiais da encomenda",
       "checkout": "Finalizar a compra",
       "empty": "O seu carrinho está vazio",
+      "product_disclosure": "Divulgação do produto",
+      "product_disclosures": "Divulgações do produto",
       "cart_error": "Ocorreu um erro ao atualizar o seu carrinho. Tente novamente.",
       "cart_quantity_error_html": "É possível adicionar apenas {{ quantity }} unidade(s) deste item ao carrinho.",
       "headings": {
@@ -403,7 +409,6 @@
       "view_addresses": "Ver endereços",
       "return": "Regressar aos detalhes da conta"
     },
-    "account_fallback": "Conta",
     "activate_account": {
       "title": "Ativar conta",
       "subtext": "Crie a sua palavra-passe para ativar a sua conta.",

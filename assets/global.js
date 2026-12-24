@@ -281,10 +281,21 @@ customElements.define('quantity-input', QuantityInput);
 
 function debounce(fn, wait) {
   let t;
-  return (...args) => {
+  let pendingArgs;
+  const debounced = (...args) => {
     clearTimeout(t);
-    t = setTimeout(() => fn.apply(this, args), wait);
+    pendingArgs = args;
+    t = setTimeout(debounced.flush, wait);
   };
+  // Run the pending call now, if there is one.
+  debounced.flush = () => {
+    clearTimeout(t);
+    if (!pendingArgs) return;
+    const args = pendingArgs;
+    pendingArgs = undefined;
+    fn.apply(this, args);
+  };
+  return debounced;
 }
 
 
@@ -1070,6 +1081,8 @@ class VariantSelects extends HTMLElement {
       const target = this.getInputForEventTarget(event.target);
       this.updateSelectionMetadata(event);
 
+      this.dispatchProductSelectEvent();
+
       publish(PUB_SUB_EVENTS.optionValueSelectionChange, {
         data: {
           event,
@@ -1080,6 +1093,70 @@ class VariantSelects extends HTMLElement {
     });
   }
 
+  getAllSelectedOptions() {
+    const options = [];
+    this.querySelectorAll('fieldset, .product-form__input--dropdown').forEach((group) => {
+      const checked = group.querySelector('input:checked') || group.querySelector('select option[selected]');
+      if (checked) {
+        options.push({ name: checked.dataset.optionName || '', value: checked.value });
+      }
+    });
+    return options;
+  }
+
+  dispatchProductSelectEvent() {
+    const { ProductSelectEvent } = window.StandardEvents || {};
+    if (!ProductSelectEvent) return;
+
+    const deferred = ProductSelectEvent.createPromise();
+    this.pendingSelectPromise = deferred;
+
+    this.dispatchEvent(
+      new ProductSelectEvent({
+        product: {
+          id: this.dataset.productId,
+          title: this.dataset.productTitle,
+          handle: this.dataset.productHandle,
+        },
+        selectedOptions: this.getAllSelectedOptions(),
+        promise: deferred.promise,
+      })
+    );
+  }
+
+  takePendingSelectPromise() {
+    const deferred = this.pendingSelectPromise;
+    this.pendingSelectPromise = null;
+    return deferred;
+  }
+
+  resolvePendingSelectPromise(variant, sourceVariantSelects = this) {
+    const deferred = this.takePendingSelectPromise();
+    if (!deferred) return;
+
+    if (variant) {
+      deferred.resolve({
+        variant: {
+          id: variant.id,
+          title: variant.title,
+          availableForSale: variant.available,
+          price: {
+            amount: sourceVariantSelects?.dataset.selectedPriceAmount,
+            currencyCode: sourceVariantSelects?.dataset.currencyCode,
+          },
+          selectedOptions: this.getAllSelectedOptions(),
+        },
+      });
+    } else {
+      deferred.resolve({ variant: null });
+    }
+  }
+
+  rejectPendingSelectPromise(error) {
+    this.takePendingSelectPromise()?.reject(error);
+  }
+
+  /** Keep swatch labels text-safe here and in product-variant-picker.liquid after section refreshes. */
   updateSelectionMetadata({ target }) {
     const { value, tagName } = target;
 
@@ -1108,7 +1185,7 @@ class VariantSelects extends HTMLElement {
       );
     } else if (tagName === 'INPUT' && target.type === 'radio') {
       const selectedSwatchValue = target.closest(`.product-form__input`).querySelector('[data-selected-value]');
-      if (selectedSwatchValue) selectedSwatchValue.innerHTML = value;
+      if (selectedSwatchValue) selectedSwatchValue.textContent = value;
     }
   }
 
@@ -1177,28 +1254,9 @@ class ProductRecommendations extends HTMLElement {
 
 customElements.define('product-recommendations', ProductRecommendations);
 
-class AccountIcon extends HTMLElement {
-  constructor() {
-    super();
-
-    this.icon = this.querySelector('.icon');
-  }
-
-  connectedCallback() {
-    document.addEventListener('storefront:signincompleted', this.handleStorefrontSignInCompleted.bind(this));
-  }
-
-  handleStorefrontSignInCompleted(event) {
-    if (event?.detail?.avatar) {
-      this.icon?.replaceWith(event.detail.avatar.cloneNode());
-    }
-  }
-}
-
-customElements.define('account-icon', AccountIcon);
-
 class BulkAdd extends HTMLElement {
   static ASYNC_REQUEST_DELAY = 250;
+  static pendingCartUpdate = Promise.resolve();
 
   constructor() {
     super();
@@ -1230,7 +1288,7 @@ class BulkAdd extends HTMLElement {
     });
     this.queue = this.queue.filter((queueElement) => !queue.includes(queueElement));
 
-    this.updateMultipleQty(items);
+    return this.updateMultipleQty(items);
   }
 
   setRequestStarted(requestStarted) {
@@ -1239,6 +1297,148 @@ class BulkAdd extends HTMLElement {
 
   get requestStarted() {
     return this._requestStarted;
+  }
+
+  /**
+   * Convert variant totals to line-key changes without counting discount-split units twice.
+   * Bulk controls show one total across all variant lines, including selling plans and properties.
+   * Preserve cart order: add increases to the first line and take decreases from lines in order.
+   * @param {Object<string, number>} items Requested totals keyed by variant ID.
+   * @param {Array<object>} cartItems The current AJAX cart lines.
+   * @returns {Object<string, number>} Quantities keyed by line key, or variant ID for new items.
+   */
+  buildCartUpdates(items, cartItems) {
+    const updates = {};
+    for (const [variantId, quantity] of Object.entries(items)) {
+      const lines = cartItems.filter((item) => String(item.variant_id) === variantId);
+      if (!lines.length) {
+        if (quantity > 0) updates[variantId] = quantity;
+        continue;
+      }
+
+      const currentQuantity = lines.reduce((total, line) => total + line.quantity, 0);
+      const delta = quantity - currentQuantity;
+      if (delta > 0) {
+        updates[lines[0].key] = lines[0].quantity + delta;
+        continue;
+      }
+
+      let remaining = -delta;
+      for (const line of lines) {
+        if (remaining <= 0) break;
+        const removed = Math.min(line.quantity, remaining);
+        updates[line.key] = line.quantity - removed;
+        remaining -= removed;
+      }
+    }
+    return updates;
+  }
+
+  /**
+   * Serialize bulk mutations across components and read fresh line keys before each write.
+   * A queued edit can outlive its rendered row, and discounts can change line keys between writes.
+   * @param {Object<string, number>} items Requested totals keyed by variant ID.
+   * @param {string[]} sections Bundled section IDs to render with the cart mutation.
+   * @param {string} sectionsUrl Page context for bundled section rendering.
+   * @param {{removeProductId?: string}} [options] Remove this product's current lines instead of explicit targets.
+   * @returns {Promise<object>} The updated AJAX cart.
+   */
+  updateCart(items, sections, sectionsUrl, { removeProductId } = {}) {
+    const update = BulkAdd.pendingCartUpdate.then(async () => {
+      const cartResponse = await fetch(`${routes.cart_url}.js`, { cache: 'no-store' });
+      if (!cartResponse.ok) throw new Error(window.cartStrings.error);
+      const cart = await cartResponse.json();
+      const targets = removeProductId
+        ? Object.fromEntries(
+            cart.items
+              .filter((item) => String(item.product_id) === String(removeProductId))
+              .map((item) => [item.variant_id, 0])
+          )
+        : items;
+      const updates = this.buildCartUpdates(targets, cart.items);
+      const linesUpdate = this.startCartLinesUpdate(updates, cart.items);
+
+      try {
+        const response = await fetch(routes.cart_update_url, {
+          ...fetchConfig(),
+          body: JSON.stringify({ updates, sections, sections_url: sectionsUrl }),
+        });
+        const parsedState = await response.json();
+        if (parsedState.errors || !response.ok) {
+          throw Object.assign(new Error(parsedState.errors || window.cartStrings.error), { code: 'INVALID' });
+        }
+        linesUpdate?.resolve(parsedState);
+        return parsedState;
+      } catch (error) {
+        linesUpdate?.reject(error);
+        throw error;
+      }
+    });
+
+    BulkAdd.pendingCartUpdate = update.catch(() => undefined);
+    return update;
+  }
+
+  /**
+   * Publish changes from the same cart snapshot used to build the mutation.
+   * Keys absent from the snapshot are variant IDs for additions, not existing line keys.
+   * @param {Object<string, number>} updates Line-key quantities, or variant-ID quantities for new items, from buildCartUpdates().
+   * @param {Array<object>} cartItems The cart snapshot used to build updates.
+   * @returns {object|undefined} Deferred event completion handlers when Standard Events are available.
+   */
+  startCartLinesUpdate(updates, cartItems) {
+    const { CartLinesUpdateEvent } = window.StandardEvents || {};
+    if (!CartLinesUpdateEvent) return;
+
+    const linesByAction = Object.entries(updates).reduce((groups, [id, quantity]) => {
+      const nextQuantity = parseInt(quantity, 10);
+      const cartLine = cartItems.find((item) => item.key === id);
+      const currentQuantity = cartLine?.quantity || 0;
+
+      if (Number.isNaN(nextQuantity) || currentQuantity === nextQuantity) return groups;
+
+      const action = currentQuantity === 0 ? 'add' : nextQuantity === 0 ? 'remove' : 'update';
+      let line;
+      if (action === 'add') {
+        line = { merchandiseId: id, quantity: nextQuantity };
+      } else {
+        line = { id, quantity: nextQuantity };
+      }
+
+      if (!groups[action]) groups[action] = [];
+      groups[action].push(line);
+      return groups;
+    }, {});
+
+    const deferreds = Object.entries(linesByAction).map(([action, lines]) => {
+      const deferred = CartLinesUpdateEvent.createPromise();
+      this.dispatchEvent(
+        new CartLinesUpdateEvent({
+          action,
+          context: 'product',
+          lines,
+          promise: deferred.promise,
+        })
+      );
+      return deferred;
+    });
+
+    return {
+      resolve: (parsedState) => {
+        const payload = { cart: CartLinesUpdateEvent.createCartFromAjaxResponse(parsedState) };
+        deferreds.forEach((deferred) => deferred.resolve(payload));
+      },
+      reject: (error) => {
+        deferreds.forEach((deferred) => deferred.reject(error));
+      },
+    };
+  }
+
+  dispatchCartErrorEvent(message, code) {
+    const { CartErrorEvent } = window.StandardEvents || {};
+    if (!CartErrorEvent) return;
+
+    this.dispatchEvent(new CartErrorEvent({ error: message, code }));
   }
 
   resetQuantityInput(id) {

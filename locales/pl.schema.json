@@ -361,6 +361,17 @@
           }
         }
       }
+    },
+    "customer_accounts": {
+      "name": "Konta klientów",
+      "settings": {
+        "paragraph": {
+          "content": "[Zarządzaj widocznością](/admin/settings/customer_accounts) w ustawieniach konta klienta."
+        },
+        "customer_account_menu": {
+          "label": "Menu"
+        }
+      }
     }
   },
   "sections": {
@@ -987,12 +998,11 @@
         "menu_color_scheme": {
           "label": "Kolorystyka menu"
         },
-        "enable_customer_avatar": {
-          "label": "Awatar konta klienta",
-          "info": "Widoczny tylko wtedy, gdy klienci są zalogowani do Shop. [Zarządzaj kontami klientów](/admin/settings/customer_accounts)"
-        },
         "header__utilities": {
           "content": "Użyteczne funkcje"
+        },
+        "customer_account_menu": {
+          "content": "Zarządzaj kontami klientów w [ustawieniach szablonu](/editor?context=theme&category=customer%20accounts)."
         }
       }
     },
@@ -1669,6 +1679,10 @@
             "show_gift_card_recipient": {
               "label": " Opcje wysyłania karty prezentowej",
               "info": "Klienci mogą dodać osobistą notatkę i zaplanować datę wysyłki. [Dowiedz się więcej](https://help.shopify.com/manual/online-store/themes/customizing-themes/add-gift-card-recipient-fields)"
+            },
+            "show_physical_stores": {
+              "label": "Pokaż dostępność w sklepach fizycznych",
+              "info": "Wyświetla również lokalizacje oznaczone jako fizyczna witryna sklepu, które mają produkt na stanie, nawet jeśli nie oferują odbioru."
             }
           }
         },
@@ -3155,30 +3169,6 @@
         "name": "Zwijana treść"
       }
     },
-    "main-account": {
-      "name": "Konto"
-    },
-    "main-activate-account": {
-      "name": "Aktywacja konta"
-    },
-    "main-addresses": {
-      "name": "Adresy"
-    },
-    "main-login": {
-      "name": "Zaloguj",
-      "shop_login_button": {
-        "enable": "Włącz logowanie przez Shop"
-      }
-    },
-    "main-order": {
-      "name": "Zamówienie"
-    },
-    "main-register": {
-      "name": "Rejestracja"
-    },
-    "main-reset-password": {
-      "name": "Resetowanie hasła"
-    },
     "related-products": {
       "name": "Powiązane produkty",
       "settings": {
@@ -3395,6 +3385,20 @@
       },
       "presets": {
         "name": "Lista szybkich zamówień"
+      }
+    },
+    "disclosures": {
+      "name": "Informacje prawne",
+      "settings": {
+        "paragraph": {
+          "content": "Wymagane ostrzeżenia dotyczące bezpieczeństwa i informacje prawne dla tego produktu."
+        },
+        "heading": {
+          "label": "Nagłówek"
+        },
+        "open_by_default": {
+          "label": "Domyślnie otwarte"
+        }
       }
     }
   }

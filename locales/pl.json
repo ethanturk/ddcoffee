@@ -145,7 +145,11 @@
         "pick_up_available_at_html": "Odbiór możliwy w <span class=\"color-foreground\">{{ location_name }}</span>",
         "pick_up_unavailable_at_html": "Odbiór w <span class=\"color-foreground\">{{ location_name }}</span> jest obecnie niemożliwy",
         "unavailable": "Nie można załadować gotowości do odbioru",
-        "refresh": "Odśwież"
+        "refresh": "Odśwież",
+        "in_stock_at_html": "Na stanie w lokalizacji <span class=\"color-foreground\">{{ location_name }}</span>",
+        "in_stock_in_store": "Dostępne w sklepie",
+        "in_store_only": "Kup na miejscu w tym sklepie. Odbiór nie jest tutaj dostępny.",
+        "also_sold_in_store": "Dostępne także w sklepie — możesz kupić na miejscu"
       },
       "media": {
         "open_media": "Otwórz multimedia {{ index }} w oknie modalnym",
@@ -302,6 +306,8 @@
       "note": "Specjalne instrukcje do zamówienia",
       "checkout": "Realizuj zakup",
       "empty": "Twój koszyk jest pusty",
+      "product_disclosure": "Dodatkowa informacja o produkcie",
+      "product_disclosures": "Dodatkowe informacje o produkcie",
       "cart_error": "Wystąpił błąd podczas aktualizowania Twojego koszyka. Spróbuj ponownie.",
       "cart_quantity_error_html": "Możesz dodać do koszyka tylko {{ quantity }} sztuk(i) tej pozycji.",
       "update": "Aktualizuj",
@@ -415,7 +421,6 @@
       "view_addresses": "Wyświetl adresy",
       "return": "Wróć do szczegółów konta"
     },
-    "account_fallback": "Konto",
     "log_in": "Zaloguj się",
     "log_out": "Wyloguj",
     "activate_account": {

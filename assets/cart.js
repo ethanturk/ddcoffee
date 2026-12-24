@@ -12,34 +12,105 @@ class CartRemoveButton extends HTMLElement {
 
 customElements.define('cart-remove-button', CartRemoveButton);
 
-class CartItems extends HTMLElement {
+class CartItems extends window.StandardEvents.createViewEventElement(HTMLElement) {
   constructor() {
     super();
     this.lineItemStatusElement =
       document.getElementById('shopping-cart-line-item-status') || document.getElementById('CartDrawer-LineItemStatus');
 
-    const debouncedOnChange = debounce((event) => {
+    this.debouncedOnChange = debounce((event) => {
       this.onChange(event);
     }, ON_CHANGE_DEBOUNCE_TIMER);
 
-    this.addEventListener('change', debouncedOnChange.bind(this));
+    this.addEventListener('change', this.debouncedOnChange);
+    this.addEventListener('submit', (event) => this.waitForQuantitySave(event));
+    this.addEventListener('keydown', (event) => {
+      if (event.key !== 'Enter' || !event.target.matches('.quantity__input')) return;
+
+      event.preventDefault();
+      const input = event.target;
+      const onChange = () => (this.enterPressedInput = input);
+      input.addEventListener('change', onChange, { once: true });
+      input.blur();
+      input.removeEventListener('change', onChange);
+      if (this.enterPressedInput !== input) input.focus();
+    });
   }
 
   cartUpdateUnsubscriber = undefined;
 
+  static pendingCartDataPromise = null;
+
   connectedCallback() {
+    // The factory base class auto-dispatches cart:view from the
+    // `view-event-payload` attribute (Liquid filter output). The drawer
+    // sets `view-event-trigger="manual"` to skip auto-dispatch.
+    super.connectedCallback();
+
     this.cartUpdateUnsubscriber = subscribe(PUB_SUB_EVENTS.cartUpdate, (event) => {
-      if (event.source === 'cart-items') {
-        return;
-      }
+      if (event.source === 'cart-items') return;
       return this.onCartUpdate();
     });
+  }
+
+  // Fetches the full cart shape (used to resolve the cart:lines-update event
+  // promise after /cart/add.js, which only returns the added line — not the
+  // post-mutation cart aggregates). De-duplicated across concurrent callers.
+  static fetchCartData() {
+    if (!CartItems.pendingCartDataPromise) {
+      const pendingCartDataPromise = fetch(`${routes.cart_url}.json`)
+        .then((response) => response.json())
+        .catch(() => null)
+        .finally(() => {
+          if (CartItems.pendingCartDataPromise === pendingCartDataPromise) CartItems.pendingCartDataPromise = null;
+        });
+
+      CartItems.pendingCartDataPromise = pendingCartDataPromise;
+    }
+    return CartItems.pendingCartDataPromise;
   }
 
   disconnectedCallback() {
     if (this.cartUpdateUnsubscriber) {
       this.cartUpdateUnsubscriber();
     }
+  }
+
+  // Check out waits for a pending quantity save. A quantity edit saves through Ajax after a short wait. A form post
+  // at the same time makes iOS Safari cancel the save, and the store answers the post with no page and no message.
+  // This flushes the wait, cancels the post, and awaits the save. A saved quantity resumes the post. A rejected one
+  // shows its error on the line (updateQuantity), and the buyer stays on the cart. The cart page and the drawer share
+  // one wait, also after a re-render replaces the drawer, so a second tap does not post the form twice.
+  static pendingQuantitySaves = new Set();
+  static waitingForQuantitySave = false;
+  // Counts the saves that the store did not accept, also a save that ends while the wait awaits another one.
+  static failedQuantitySaves = 0;
+
+  async waitForQuantitySave(event) {
+    const { submitter } = event;
+    if (!submitter || event.defaultPrevented) return;
+    this.debouncedOnChange.flush();
+    if (!CartItems.pendingQuantitySaves.size) return;
+    event.preventDefault();
+    if (CartItems.waitingForQuantitySave) return;
+    CartItems.waitingForQuantitySave = true;
+    submitter.setAttribute('aria-disabled', 'true');
+
+    const failedSaves = CartItems.failedQuantitySaves;
+    try {
+      while (CartItems.pendingQuantitySaves.size) {
+        await Promise.all(CartItems.pendingQuantitySaves);
+        this.debouncedOnChange.flush();
+      }
+    } finally {
+      CartItems.waitingForQuantitySave = false;
+      submitter.removeAttribute('aria-disabled');
+    }
+    if (CartItems.failedQuantitySaves !== failedSaves) return;
+
+    // The save re-rendered the section, so the submitter can be a detached element.
+    const button = submitter.isConnected ? submitter : document.getElementById(submitter.id);
+    button?.click();
   }
 
   resetQuantityInput(id) {
@@ -56,6 +127,9 @@ class CartItems extends HTMLElement {
   }
 
   validateQuantity(event) {
+    const name =
+      this.enterPressedInput === event.target ? event.target.name : document.activeElement.getAttribute('name');
+    this.enterPressedInput = null;
     const inputValue = parseInt(event.target.value);
     const index = event.target.dataset.index;
     let message = '';
@@ -77,7 +151,7 @@ class CartItems extends HTMLElement {
         index,
         inputValue,
         event,
-        document.activeElement.getAttribute('name'),
+        name,
         event.target.dataset.quantityVariantId
       );
     }
@@ -93,12 +167,30 @@ class CartItems extends HTMLElement {
         .then((response) => response.text())
         .then((responseText) => {
           const html = new DOMParser().parseFromString(responseText, 'text/html');
+          const drawerWrapper = document.querySelector('cart-drawer');
+          const sourceDrawer = html.querySelector('cart-drawer');
+          const drawerInner = drawerWrapper?.querySelector('.drawer__inner');
+          const wasEmpty = drawerWrapper?.classList.contains('is-empty');
           const selectors = ['cart-drawer-items', '.cart-drawer__footer'];
           for (const selector of selectors) {
             const targetElement = document.querySelector(selector);
             const sourceElement = html.querySelector(selector);
             if (targetElement && sourceElement) {
               targetElement.replaceWith(sourceElement);
+            }
+          }
+          if (drawerWrapper && sourceDrawer && drawerInner) {
+            const isEmpty = sourceDrawer.classList.contains('is-empty');
+            drawerWrapper.classList.toggle('is-empty', isEmpty);
+            const checkoutButton = document.getElementById('CartDrawer-Checkout');
+            if (checkoutButton) checkoutButton.disabled = isEmpty;
+            const sourceEmpty = sourceDrawer.querySelector('.drawer__inner-empty');
+            const liveEmpty = drawerInner.querySelector('.drawer__inner-empty');
+            if (liveEmpty && !sourceEmpty) liveEmpty.remove();
+            if (!liveEmpty && sourceEmpty) drawerInner.prepend(sourceEmpty);
+            if (drawerWrapper.classList.contains('active') && wasEmpty !== isEmpty) {
+              const container = isEmpty ? drawerInner.querySelector('.drawer__inner-empty') : drawerInner;
+              if (container) trapFocus(container, container.querySelector('.drawer__close') || container);
             }
           }
         })
@@ -150,19 +242,38 @@ class CartItems extends HTMLElement {
 
     this.enableLoading(line);
 
+    const action = quantity === 0 ? 'remove' : 'update';
+    const quantityInput = this.querySelector(`#Quantity-${line}`) || this.querySelector(`#Drawer-quantity-${line}`);
+    const lineVariantId = variantId || quantityInput?.dataset.quantityVariantId;
+    const lineKey = quantityInput?.dataset.quantityLineKey;
+    const linesUpdateDeferred = this.createCartLinesUpdateEvent(action, lineVariantId, quantity, lineKey);
+    let saved = false;
+
+    // Cache sections before the fetch so we read dataset.id while elements still exist in the DOM
+    const sectionsToRender = this.getSectionsToRender();
+
     const body = JSON.stringify({
       line,
       quantity,
-      sections: this.getSectionsToRender().map((section) => section.section),
+      sections: sectionsToRender.map((section) => section.section),
       sections_url: window.location.pathname,
     });
 
-    fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
+    const save = fetch(`${routes.cart_change_url}`, { ...fetchConfig(), ...{ body } })
       .then((response) => {
+        saved = response.ok;
         return response.text();
       })
       .then((state) => {
         const parsedState = JSON.parse(state);
+
+        if (parsedState.errors) {
+          saved = false;
+          this.dispatchCartErrorEvent(parsedState.errors, 'INVALID');
+          linesUpdateDeferred?.reject(new Error(parsedState.errors));
+        } else {
+          this.resolveCartLinesUpdate(linesUpdateDeferred, parsedState);
+        }
 
         CartPerformance.measure(`${eventTarget}:paint-updated-sections`, () => {
           const quantityElement =
@@ -172,6 +283,9 @@ class CartItems extends HTMLElement {
           if (parsedState.errors) {
             quantityElement.value = quantityElement.getAttribute('value');
             this.updateLiveRegions(line, parsedState.errors);
+            this.querySelector(`#CartItem-${line}, #CartDrawer-Item-${line}`)
+              ?.querySelector(`[name="${name}"]`)
+              ?.focus();
             return;
           }
 
@@ -182,7 +296,7 @@ class CartItems extends HTMLElement {
           if (cartFooter) cartFooter.classList.toggle('is-empty', parsedState.item_count === 0);
           if (cartDrawerWrapper) cartDrawerWrapper.classList.toggle('is-empty', parsedState.item_count === 0);
 
-          this.getSectionsToRender().forEach((section) => {
+          sectionsToRender.forEach((section) => {
             const elementToReplace =
               document.getElementById(section.id).querySelector(section.selector) ||
               document.getElementById(section.id);
@@ -208,7 +322,7 @@ class CartItems extends HTMLElement {
             cartDrawerWrapper
               ? trapFocus(cartDrawerWrapper, lineItem.querySelector(`[name="${name}"]`))
               : lineItem.querySelector(`[name="${name}"]`).focus();
-          } else if (parsedState.item_count === 0 && cartDrawerWrapper) {
+          } else if (parsedState.item_count === 0 && cartDrawerWrapper?.querySelector('.drawer__inner-empty')) {
             trapFocus(cartDrawerWrapper.querySelector('.drawer__inner-empty'), cartDrawerWrapper.querySelector('a'));
           } else if (document.querySelector('.cart-item') && cartDrawerWrapper) {
             trapFocus(cartDrawerWrapper, document.querySelector('.cart-item__name'));
@@ -217,15 +331,58 @@ class CartItems extends HTMLElement {
 
         publish(PUB_SUB_EVENTS.cartUpdate, { source: 'cart-items', cartData: parsedState, variantId: variantId });
       })
-      .catch(() => {
+      .catch((e) => {
         this.querySelectorAll('.loading__spinner').forEach((overlay) => overlay.classList.add('hidden'));
         const errors = document.getElementById('cart-errors') || document.getElementById('CartDrawer-CartErrors');
-        errors.textContent = window.cartStrings.error;
+        if (errors) errors.textContent = window.cartStrings.error;
+        this.dispatchCartErrorEvent(window.cartStrings.error, 'SERVICE_UNAVAILABLE');
+        linesUpdateDeferred?.reject(e);
       })
       .finally(() => {
+        CartItems.pendingQuantitySaves.delete(save);
+        // Only the store's answer decides the save. An error in the theme code around it does not.
+        if (!saved) CartItems.failedQuantitySaves++;
         this.disableLoading(line);
         CartPerformance.measureFromMarker(`${eventTarget}:user-action`, cartPerformanceUpdateMarker);
+      })
+      .catch((e) => {
+        // An error in the theme code above must not stop the Check out wait.
+        console.error(e);
       });
+    CartItems.pendingQuantitySaves.add(save);
+  }
+
+  createCartLinesUpdateEvent(action, variantId, quantity, lineKey) {
+    const { CartLinesUpdateEvent } = window.StandardEvents || {};
+    if (!CartLinesUpdateEvent || !variantId) return null;
+    // No AJAX line key on the row — likely cached HTML rendered before this
+    // attribute landed. Skip dispatch rather than emit an event with id: ''.
+    if (!lineKey) return null;
+
+    const deferred = CartLinesUpdateEvent.createPromise();
+    this.dispatchEvent(
+      new CartLinesUpdateEvent({
+        action,
+        context: 'cart',
+        lines: [{ id: lineKey, quantity }],
+        promise: deferred.promise,
+      })
+    );
+    return deferred;
+  }
+
+  resolveCartLinesUpdate(deferred, parsedState) {
+    if (!deferred) return;
+    const { CartLinesUpdateEvent } = window.StandardEvents || {};
+    if (!CartLinesUpdateEvent) return;
+
+    deferred.resolve({ cart: CartLinesUpdateEvent.createCartFromAjaxResponse(parsedState) });
+  }
+
+  dispatchCartErrorEvent(message, code) {
+    const { CartErrorEvent } = window.StandardEvents || {};
+    if (!CartErrorEvent) return;
+    this.dispatchEvent(new CartErrorEvent({ error: message, code }));
   }
 
   updateLiveRegions(line, message) {
@@ -285,12 +442,57 @@ if (!customElements.get('cart-note')) {
         this.addEventListener(
           'input',
           debounce((event) => {
-            const body = JSON.stringify({ note: event.target.value });
-            fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } }).then(() =>
-              CartPerformance.measureFromEvent('note-update:user-action', event)
-            );
+            const newNote = event.target.value;
+            const noteDeferred = this.dispatchNoteUpdateEvent(newNote);
+
+            const body = JSON.stringify({ note: newNote });
+            fetch(`${routes.cart_update_url}`, { ...fetchConfig(), ...{ body } })
+              .then((r) => r.json())
+              .then((cart) => {
+                if (!cart || cart.errors) {
+                  throw Object.assign(new Error(cart?.errors), { code: 'INVALID' });
+                }
+
+                if (noteDeferred) {
+                  const { CartNoteUpdateEvent } = window.StandardEvents || {};
+                  if (CartNoteUpdateEvent) {
+                    noteDeferred.resolve({ cart: CartNoteUpdateEvent.createCartFromAjaxResponse(cart) });
+                  }
+                }
+                CartPerformance.measureFromEvent('note-update:user-action', event);
+              })
+              .catch((e) => {
+                noteDeferred?.reject(e);
+                const { CartErrorEvent } = window.StandardEvents || {};
+                if (CartErrorEvent) {
+                  this.dispatchEvent(
+                    new CartErrorEvent({
+                      error: e.message || 'Note update failed',
+                      code: e.code || 'SERVICE_UNAVAILABLE',
+                    })
+                  );
+                }
+              });
           }, ON_CHANGE_DEBOUNCE_TIMER)
         );
+      }
+
+      dispatchNoteUpdateEvent(newNote) {
+        const { CartNoteUpdateEvent } = window.StandardEvents || {};
+        if (!CartNoteUpdateEvent) return null;
+
+        const context = this.closest('dialog') || this.closest('cart-drawer') ? 'dialog' : 'cart';
+        const deferred = CartNoteUpdateEvent.createPromise();
+
+        this.dispatchEvent(
+          new CartNoteUpdateEvent({
+            context,
+            note: newNote,
+            promise: deferred.promise,
+          })
+        );
+
+        return deferred;
       }
     }
   );
