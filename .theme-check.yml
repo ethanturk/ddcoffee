@@ -1,4 +1,4 @@
-MatchingTranslations:
-  enabled: false
-TemplateLength:
-  enabled: false
+# No global rule disables.
+# MatchingTranslations and TemplateLength were disabled in the fork's first
+# pass; both were re-enabled after the Cart drawer settings group was
+# translated (F5/F6). Run `shopify theme check` before publishing.

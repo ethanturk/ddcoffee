@@ -1,0 +1,132 @@
+<link rel="stylesheet" href="{{ 'coffee-tokens.css' | asset_url }}" media="print" onload="this.media='all'">
+<noscript>{{ 'coffee-tokens.css' | asset_url | stylesheet_tag }}</noscript>
+
+{% comment %}
+  Brew guide — additive coffee section for page.brew-guide templates.
+  Method vocabulary matches the brew-method picker's casing rule
+  (AGENTS.md: stored values and labels match exactly, no case transform).
+{% endcomment %}
+
+<div class="brew-guide color-{{ section.settings.color_scheme }} gradient page-width" id="BrewGuide-{{ section.id }}">
+  <p class="brew-guide__method">{{ section.settings.method }}</p>
+  <h1 class="brew-guide__title">{{ section.settings.title }}</h1>
+
+  <dl class="brew-guide__specs">
+    <div><dt>Ratio</dt><dd>{{ section.settings.ratio }}</dd></div>
+    <div><dt>Grind</dt><dd>{{ section.settings.grind }}</dd></div>
+    <div><dt>Water temperature</dt><dd>{{ section.settings.temperature }}</dd></div>
+    <div><dt>Brew time</dt><dd>{{ section.settings.time }}</dd></div>
+  </dl>
+
+  {%- if section.settings.steps != blank -%}
+    <div class="brew-guide__steps rte">{{ section.settings.steps }}</div>
+  {%- endif -%}
+
+  {%- if section.settings.collection != blank -%}
+    <a class="brew-guide__cta button button--primary" href="{{ section.settings.collection.url }}">Shop {{ section.settings.method | downcase }} coffee</a>
+  {%- endif -%}
+</div>
+
+{% schema %}
+{
+  "name": "Brew guide",
+  "tag": "section",
+  "class": "section",
+  "settings": [
+    {
+      "type": "text",
+      "id": "method",
+      "label": "Brew method",
+      "default": "Pour Over"
+    },
+    {
+      "type": "text",
+      "id": "title",
+      "label": "Heading",
+      "default": "How to brew a pour over"
+    },
+    {
+      "type": "text",
+      "id": "ratio",
+      "label": "Coffee to water ratio",
+      "default": "1:16"
+    },
+    {
+      "type": "text",
+      "id": "grind",
+      "label": "Grind size",
+      "default": "Medium — like coarse sand"
+    },
+    {
+      "type": "text",
+      "id": "temperature",
+      "label": "Water temperature",
+      "default": "93°C"
+    },
+    {
+      "type": "text",
+      "id": "time",
+      "label": "Brew time",
+      "default": "3:00–3:30"
+    },
+    {
+      "type": "richtext",
+      "id": "steps",
+      "label": "Steps"
+    },
+    {
+      "type": "collection",
+      "id": "collection",
+      "label": "Coffee collection for this method"
+    },
+    {
+      "type": "select",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "options": [
+        { "value": "scheme-1", "label": "Default" },
+        { "value": "scheme-2", "label": "Cream" },
+        { "value": "scheme-3", "label": "Coffee — warm dark" },
+        { "value": "scheme-4", "label": "Dark" }
+      ],
+      "default": "scheme-3"
+    },
+    {
+      "type": "range",
+      "id": "padding_top",
+      "label": "Padding top",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    },
+    {
+      "type": "range",
+      "id": "padding_bottom",
+      "label": "Padding bottom",
+      "min": 0,
+      "max": 100,
+      "step": 4,
+      "unit": "px",
+      "default": 36
+    }
+  ],
+  "presets": [
+    {
+      "name": "Brew guide"
+    }
+  ]
+}
+{% endschema %}
+
+<style>
+  #BrewGuide-{{ section.id }} { padding-top: {{ section.settings.padding_top }}px; padding-bottom: {{ section.settings.padding_bottom }}px; }
+  .brew-guide__method { text-transform: uppercase; letter-spacing: 0.08em; font-size: 0.8rem; font-weight: 600; color: var(--coffee-roast-light); }
+  .brew-guide__title { margin: 0.5rem 0 1.5rem; }
+  .brew-guide__specs { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 1rem; margin: 0 0 1.5rem; }
+  .brew-guide__specs dt { font-size: 0.75rem; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.7; }
+  .brew-guide__specs dd { margin: 0.25rem 0 0; font-weight: 600; }
+  .brew-guide__steps { line-height: 1.7; }
+  .brew-guide__cta { display: inline-block; margin-top: 1.5rem; text-decoration: none; }
+</style>

@@ -4,10 +4,18 @@
   Uses image_url filter with srcset for responsive serving.
 {% endcomment %}
 
+{%- comment -%} media_size (small/medium/large) caps the rendered gallery width and sizes hint; default medium. {%- endcomment -%}
+{%- assign gallery_size = media_size | default: 'medium' -%}
+{%- case gallery_size -%}
+  {%- when 'small' -%}{%- assign gallery_sizes = '(min-width: 990px) 33vw, 100vw' -%}
+  {%- when 'large' -%}{%- assign gallery_sizes = '(min-width: 990px) 66vw, 100vw' -%}
+  {%- else -%}{%- assign gallery_sizes = '(min-width: 990px) 50vw, 100vw' -%}
+{%- endcase -%}
 <coffee-media-gallery
   id="MediaGallery-{{ section_id }}"
-  class="product-coffee__gallery"
+  class="product-coffee__gallery product-coffee__gallery--{{ gallery_size }}"
   data-section-id="{{ section_id }}"
+  data-media-size="{{ gallery_size }}"
 >
   <div class="product-coffee__gallery-main" id="GalleryMain-{{ section_id }}">
     {%- if product.featured_media -%}
@@ -22,7 +30,7 @@
             {{ featured | image_url: width: 1200 }} 1200w,
             {{ featured | image_url: width: 1600 }} 1600w
           "
-          sizes="(min-width: 990px) 50vw, 100vw"
+          sizes="{{ gallery_sizes }}"
           alt="{{ featured.alt | escape }}"
           width="{{ featured.width }}"
           height="{{ featured.height }}"
@@ -45,7 +53,7 @@
                 {{ media | image_url: width: 800 }} 800w,
                 {{ media | image_url: width: 1200 }} 1200w
               "
-              sizes="(min-width: 990px) 50vw, 100vw"
+              sizes="{{ gallery_sizes }}"
               alt="{{ media.alt | escape }}"
               width="{{ media.width }}"
               height="{{ media.height }}"

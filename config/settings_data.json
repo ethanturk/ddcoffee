@@ -186,6 +186,14 @@
       "show_cart_note": false,
       "cart_drawer_collection": "",
       "cart_color_scheme": "scheme-5",
+      "cart_show_shipping_bar": true,
+      "cart_shipping_threshold": 50,
+      "cart_show_upsell": true,
+      "cart_upsell_collection": "",
+      "cart_show_ship_estimate": true,
+      "cart_fulfillment_days": 1,
+      "cart_transit_min_days": 2,
+      "cart_transit_max_days": 5,
       "sections": {
         "main-password-header": {
           "type": "main-password-header",

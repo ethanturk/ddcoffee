@@ -1,0 +1,25 @@
+{% comment %}
+  Roast-date freshness — date metafield (coffee.roast_date).
+  Shows "Roasted today / yesterday / N days ago" plus the full date.
+  Date metafields expose .value (a date object); bare values fall back.
+{% endcomment %}
+
+{%- assign roast_date_value = roast_date.value | default: roast_date -%}
+{%- if roast_date_value != blank -%}
+  {%- assign roast_ts = roast_date_value | date: '%s' | plus: 0 -%}
+  {%- assign now_ts = 'now' | date: '%s' | plus: 0 -%}
+  {%- assign days_ago = now_ts | minus: roast_ts | divided_by: 86400 -%}
+  {%- if days_ago < 0 -%}
+    {%- assign days_ago = 0 -%}
+  {%- endif -%}
+  <p class="product-coffee__roast-date">
+    {%- if days_ago == 0 -%}
+      Roasted today
+    {%- elsif days_ago == 1 -%}
+      Roasted yesterday
+    {%- else -%}
+      Roasted {{ days_ago }} days ago
+    {%- endif -%}
+    <span class="product-coffee__roast-date-full"> · {{ roast_date_value | date: '%d %b %Y' }}</span>
+  </p>
+{%- endif -%}

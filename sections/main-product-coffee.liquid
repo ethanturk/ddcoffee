@@ -4,8 +4,9 @@
   Uses Shopify's Section Rendering API for variant switching (no full reloads).
 {% endcomment %}
 
+<link rel="stylesheet" href="{{ 'coffee-tokens.css' | asset_url }}" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="{{ 'product-coffee.css' | asset_url }}" media="print" onload="this.media='all'">
-<noscript>{{ 'product-coffee.css' | asset_url | stylesheet_tag }}</noscript>
+<noscript>{{ 'coffee-tokens.css' | asset_url | stylesheet_tag }}{{ 'product-coffee.css' | asset_url | stylesheet_tag }}</noscript>
 
 <section
   id="MainProduct-{{ section.id }}"
@@ -15,7 +16,7 @@
   <div class="product-coffee__grid">
     {%- comment -%} Gallery — eager first image, lazy the rest {%- endcomment -%}
     <div class="product-coffee__media">
-      {%- render 'coffee-media-gallery', product: product, section_id: section.id -%}
+      {%- render 'coffee-media-gallery', product: product, section_id: section.id, media_size: section.settings.media_size -%}
     </div>
 
     {%- comment -%} Info column {%- endcomment -%}
@@ -94,6 +95,10 @@
             {%- render 'coffee-roast-meter', level: product.metafields.coffee.roast_level -%}
           </div>
         {%- endif -%}
+
+        {%- if product.metafields.coffee.roast_date -%}
+          {%- render 'coffee-roast-date', roast_date: product.metafields.coffee.roast_date -%}
+        {%- endif -%}
       </coffee-product-info>
     </div>
   </div>
@@ -140,14 +145,3 @@
   ]
 }
 {% endschema %}
-{% comment %}
-
-This file has been rewritten to preserve the original behavior.
-
----
-Changes:
-- from: "{%- form 'product', product, id: 'product-form-' | append: section.id, class:
-    'form', novalidate: 'novalidate' -%}"
-  to: "{%- form section.id, class: 'form', novalidate: 'novalidate' -%}"
-  position: 2324..2388
-{% endcomment %}

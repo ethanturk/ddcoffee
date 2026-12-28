@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Drifting Drams — Shopify Theme Validation &amp; Plans</title>
+<style>
+/* ─────────────────────────────────────────────────────────────────────────
+ * design-systems/shopify/tokens.css
+ *
+ * Structured token bindings for the "Shopify" brand — dark-first cinematic,
+ * ethereal ultra-light display type, neon green accent.
+ *
+ * Brand identity in three sentences:
+ *   1. Darkness as theatre — deep forest-teal surfaces (not pure black:
+ *      #000000 root, #02090A cards, #061A1C sections, #102620 elevated)
+ *      create a nocturnal keynote atmosphere, staged like a product reveal.
+ *   2. NeueHaasGrotesk variable at monumental scale (96px) with impossible
+ *      lightness (weight 330–400, OpenType ss03); Inter Variable handles
+ *      body at unusual weights (420/450/550); combined they feel etched.
+ *   3. Neon Green (#36F4A4) is the singular high-energy accent — pulsing
+ *      like a bioluminescent signal exclusively for focus rings and accent
+ *      highlights; white is the only text color on dark.
+ *
+ * Schema decisions:
+ *   - --bg: #000000 (void — root page background, true black).
+ *   - --surface: #02090A (deep teal — card surfaces).
+ *   - --surface-warm: #061A1C (dark forest — section backgrounds).
+ *   - --fg: #ffffff (white — the only text color on dark).
+ *   - --fg-2: #ffffff (same; no secondary ink split on dark canvas).
+ *   - --muted: #a1a1aa (muted zinc — secondary text, descriptions).
+ *   - --meta: #71717a (shade-50 — timestamps, tertiary info).
+ *   - --border: #1e2c31 (dark card border); --border-soft: #3f3f46.
+ *   - --accent: #36F4A4 (neon green — focus/accent only, not bg).
+ *   - --accent-on: #000000 (black text on neon green).
+ *   - --tracking-display: 0em (NeueHaasGrotesk at 96px tracks neutral).
+ *   - --leading-tight: 1.00 (display XL line-height at 96px).
+ *   - --radius-sm: 9999px (full pill for all CTAs per brand identity).
+ * ─────────────────────────────────────────────────────────────────── */
+
+:root {
+  /* ─── Surface ──────────────────────────────────────────────────── */
+  --bg:           #000000;             /* void — true black root */
+  --surface:      #02090a;             /* deep teal — card surfaces */
+  --surface-warm: #061a1c;             /* dark forest — section backgrounds */
+
+  /* ─── Foreground ───────────────────────────────────────────────── */
+  --fg:   #ffffff;                     /* white — only text color on dark */
+  --fg-2: #ffffff;                     /* same; no secondary ink split */
+  --muted: #a1a1aa;                    /* muted zinc — secondary text */
+  --meta:  #71717a;                    /* shade-50 — timestamps, tertiary */
+
+  /* ─── Border ───────────────────────────────────────────────────── */
+  --border:      #1e2c31;             /* dark card border */
+  --border-soft: #3f3f46;             /* shade-70 — subtle dividers */
+
+  /* ─── Accent ───────────────────────────────────────────────────── */
+  /* Neon Green is precious — focus rings and critical accent highlights only.
+     It never fills large surfaces. --accent-on is black for contrast. */
+  --accent:        #36f4a4;           /* neon green */
+  --accent-on:     #000000;
+  --accent-hover:  #2de097;           /* slightly darker neon on hover */
+  --accent-active: color-mix(in oklab, var(--accent), black 14%);
+
+  /* ─── Semantic ─────────────────────────────────────────────────── */
+  --success: #36f4a4;                 /* neon green — success state */
+  --warn:    #eab308;
+  --danger:  #dc2626;
+
+  /* ─── Typography ───────────────────────────────────────────────── */
+  --font-display: "NeueHaasGrotesk", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-body:    "Inter Variable", "Inter", "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --font-mono:    ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New", monospace;
+
+  /* Type scale — DESIGN.md §Typography Hierarchy.
+   * NeueHaasGrotesk from 96px (display XL) to 24px (heading 6).
+   * Inter Variable from 20px (body large) to 12px (label).
+   * Schema spine maps the key stops. */
+  --text-xs:   12px;                  /* label — uppercase, wide-tracked */
+  --text-sm:   14px;                  /* caption — metadata */
+  --text-base: 18px;                  /* body — standard Inter reading */
+  --text-lg:   20px;                  /* body large — lead paragraphs */
+  --text-xl:   32px;                  /* heading 4 — card headings */
+  --text-2xl:  48px;                  /* heading 3 — feature titles */
+  --text-3xl:  70px;                  /* heading 1 — section titles */
+  --text-4xl:  96px;                  /* display XL — cinematic hero */
+
+  /* Leading + tracking.
+   * --leading-tight=1.00: display XL at 96px.
+   * h2 (70px) → 1.00; h3 (48px) → 1.14 per DESIGN.md.
+   * --tracking-display: 0em (NeueHaasGrotesk tracks neutral at display).
+   * NB: positive tracking (0.32px–2.4px) exists at smaller NeueHaas sizes
+   * and is set inline in components.html. */
+  --leading-body:     1.56;
+  --leading-tight:    1.00;
+  --tracking-display: 0em;
+
+  /* ─── Spacing ──────────────────────────────────────────────────── */
+  /* 8px base unit per DESIGN.md §Spacing System. */
+  --space-1:  4px;
+  --space-2:  8px;
+  --space-3:  12px;
+  --space-4:  16px;
+  --space-5:  24px;
+  --space-6:  28px;
+  --space-8:  36px;
+  --space-12: 64px;
+
+  /* Section rhythm — theatrical pacing: vast dark expanse between sections. */
+  --section-y-desktop: 96px;
+  --section-y-tablet:  64px;
+  --section-y-phone:   40px;
+
+  /* ─── Radius ───────────────────────────────────────────────────── */
+  /* Full pill for all primary CTAs — non-negotiable brand identity.
+     Cards: 8px standard, 12px featured. */
+  --radius-sm:   9999px;              /* full pill — all CTA buttons */
+  --radius-md:   8px;                 /* standard cards, inputs */
+  --radius-lg:   12px;                /* featured cards */
+  --radius-pill: 9999px;
+
+  /* ─── Elevation ────────────────────────────────────────────────── */
+  /* Multi-layered shadow: 1px ring + progressive blur + inset white glow.
+     Shadows are "ambient occlusion" on dark surfaces, not traditional lift. */
+  --elev-flat:   none;
+  --elev-ring:   0 0 0 1px var(--border);
+  --elev-raised:
+    rgba(0, 0, 0, 0.1) 0px 0px 0px 1px,
+    rgba(0, 0, 0, 0.1) 0px 2px 2px,
+    rgba(0, 0, 0, 0.1) 0px 4px 4px,
+    rgba(0, 0, 0, 0.1) 0px 8px 8px,
+    rgba(255, 255, 255, 0.03) 0px 1px 0px inset;
+
+  /* ─── Focus ────────────────────────────────────────────────────── */
+  /* Neon Green focus ring — 2px ring, brand signature. */
+  --focus-ring: 0 0 0 2px #36f4a4;
+
+  /* ─── Motion ───────────────────────────────────────────────────── */
+  --motion-fast:   150ms;
+  --motion-base:   200ms;
+  --ease-standard: ease;
+
+  /* ─── Layout ───────────────────────────────────────────────────── */
+  --container-max:            1280px;
+  --container-gutter-desktop: 64px;
+  --container-gutter-tablet:  32px;
+  --container-gutter-phone:   16px;
+}
+
+*,*::before,*::after{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--fg);font-family:var(--font-body);font-size:var(--text-base);line-height:var(--leading-body);font-feature-settings:"ss03" 1;-webkit-font-smoothing:antialiased}
+h1,h2,h3,h4{font-family:var(--font-display);font-weight:330;line-height:var(--leading-tight);letter-spacing:var(--tracking-display);margin:0}
+p{margin:0 0 var(--space-4)}
+a{color:var(--fg)}
+:focus-visible{outline:none;box-shadow:var(--focus-ring);border-radius:var(--radius-md)}
+.container{max-width:var(--container-max);margin:0 auto;padding:0 var(--container-gutter-desktop)}
+section{padding:var(--section-y-desktop) 0}
+section+section{border-top:1px solid var(--border)}
+.mono{font-family:var(--font-mono);font-size:var(--text-sm)}
+.muted{color:var(--muted)}
+.meta{color:var(--meta);font-size:var(--text-sm)}
+.eyebrow{font-family:var(--font-display);font-size:var(--text-sm);letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:var(--space-4)}
+.lead{font-size:var(--text-lg);line-height:1.4;color:var(--muted);max-width:720px}
+.btn{display:inline-flex;align-items:center;gap:var(--space-2);min-height:48px;padding:12px 26px 12px 16px;border-radius:var(--radius-sm);border:2px solid transparent;font-family:var(--font-display);font-size:16px;line-height:1.5;text-decoration:none;cursor:pointer;transition:all var(--motion-base) var(--ease-standard)}
+.btn-primary{background:var(--fg);color:var(--bg)}
+.btn-primary:hover{background:var(--accent);color:var(--accent-on)}
+.btn-ghost{background:transparent;color:var(--fg);border-color:var(--fg)}
+.btn-ghost:hover{background:var(--fg);color:var(--bg)}
+.btn:focus-visible,.tab:focus-visible{box-shadow:var(--focus-ring)}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:var(--radius-lg);padding:var(--space-6);box-shadow:var(--elev-raised)}
+.grid{display:grid;gap:var(--space-5)}
+.grid-2{grid-template-columns:repeat(2,1fr)}
+.grid-3{grid-template-columns:repeat(3,1fr)}
+.grid-4{grid-template-columns:repeat(4,1fr)}
+.pill{display:inline-block;padding:4px 12px;border-radius:var(--radius-pill);border:1px solid var(--border-soft);font-size:var(--text-xs);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.pill--pass{border-color:var(--accent);color:var(--accent)}
+.pill--warn{border-color:var(--warn);color:var(--warn)}
+.pill--fail{border-color:var(--danger);color:var(--danger)}
+table{width:100%;border-collapse:collapse;font-size:16px;line-height:1.5}
+th{font-family:var(--font-display);font-weight:500;text-align:left;padding:12px 16px;border-bottom:1px solid var(--border-soft);color:var(--muted);font-size:var(--text-sm);letter-spacing:.08em;text-transform:uppercase}
+td{padding:14px 16px;border-bottom:1px solid var(--border);vertical-align:top}
+td:first-child{font-family:var(--font-mono);font-size:13px;white-space:nowrap}
+tr:hover td{background:var(--surface-warm)}
+.phase{border-left:2px solid var(--border-soft);padding-left:var(--space-5);margin-bottom:var(--space-6)}
+.phase.active{border-color:var(--accent)}
+.phase h4{font-size:var(--text-xl);font-weight:360;margin-bottom:var(--space-2)}
+.phase ul{margin:0;padding-left:20px;color:var(--muted)}
+.phase li{margin-bottom:8px}
+.phase li b{color:var(--fg);font-weight:550}
+.check{display:flex;gap:12px;align-items:flex-start;padding:14px 0;border-bottom:1px solid var(--border)}
+.check input{width:20px;height:20px;margin-top:4px;accent-color:var(--accent);flex:none;cursor:pointer}
+.check label{cursor:pointer}
+.progress{height:6px;background:var(--surface-warm);border-radius:var(--radius-pill);overflow:hidden;margin-top:var(--space-4)}
+.progress span{display:block;height:100%;background:var(--accent);width:0;transition:width var(--motion-base) var(--ease-standard)}
+nav{position:sticky;top:0;z-index:10;background:var(--bg);border-bottom:1px solid var(--border)}
+.nav-in{display:flex;align-items:center;gap:32px;height:64px}
+.logo{font-family:var(--font-display);font-size:20px;font-weight:500;letter-spacing:.02em;text-decoration:none}
+.nav-links{display:flex;gap:28px;margin-left:auto}
+.nav-links a{font-family:var(--font-display);font-size:16px;font-weight:500;letter-spacing:.04em;text-decoration:none;padding:12px 4px}
+.nav-links a:hover{color:var(--muted)}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:var(--space-5) 0}
+.tab{min-height:44px;padding:10px 20px;border-radius:var(--radius-pill);border:1px solid var(--border-soft);background:transparent;color:var(--fg);font-family:var(--font-display);font-size:16px;cursor:pointer;transition:all var(--motion-base) var(--ease-standard)}
+.tab:hover{border-color:var(--fg)}
+.tab[aria-selected="true"]{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+.panel{display:none}
+.panel.active{display:block}
+.hero{padding:96px 0 64px;background:radial-gradient(ellipse 60% 50% at 50% 0%,var(--surface-warm) 0%,var(--bg) 70%)}
+.hero h1{font-size:clamp(48px,8vw,var(--text-4xl));max-width:900px}
+.hero h1 em{font-style:normal;color:var(--accent)}
+.stat-num{font-family:var(--font-display);font-size:56px;font-weight:330;line-height:1}
+.kv{display:grid;grid-template-columns:140px 1fr;gap:8px 16px;font-size:16px}
+.kv dt{color:var(--meta)}
+.kv dd{margin:0}
+@media(max-width:1024px){.grid-4{grid-template-columns:repeat(2,1fr)}.grid-3{grid-template-columns:repeat(2,1fr)}.container{padding:0 var(--container-gutter-tablet)}section{padding:var(--section-y-tablet) 0}.nav-links{display:none}}
+@media(max-width:640px){.grid-2,.grid-3,.grid-4{grid-template-columns:1fr}.container{padding:0 var(--container-gutter-phone)}section{padding:var(--section-y-phone) 0}h2{font-size:40px!important}table{display:block;overflow-x:auto}}
+</style>
+</head>
+<body>
+<nav data-od-id="top-nav">
+  <div class="container nav-in">
+    <a class="logo" href="#verdict" data-od-id="nav-logo">Drifting Drams · Theme Audit</a>
+    <div class="nav-links">
+      <a href="#verdict">Verdict</a><a href="#findings">Findings</a><a href="#plans">Plans</a><a href="#gates">Gates</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero" data-od-id="hero">
+  <div class="container">
+    <p class="eyebrow">Shopify · Dawn 15.4.1 fork · Static validation · 24 Dec 2026</p>
+    <h1 data-od-id="hero-title">Validated. <em>Pass with conditions.</em> Three plans, no guesswork.</h1>
+    <p class="lead" style="margin-top:24px">The theme is structurally sound and the coffee customization follows its own additive-over-Dawn rule. <b style="color:var(--accent)">Update 24 Dec 2026:</b> all P1, P2 and P3 items below have now been implemented in the theme files (F8 corrected — <span class="mono">sparkle.gif</span> is a Dawn variable, not orphaned). No live store was available to run Theme Check or Lighthouse, so those gates remain planned, not claimed.</p>
+    <div style="display:flex;gap:12px;flex-wrap:wrap;margin-top:32px">
+      <a class="btn btn-primary" href="#plans" data-od-id="cta-plans">Jump to the three plans</a>
+      <a class="btn btn-ghost" href="#findings" data-od-id="cta-findings">See findings first</a>
+    </div>
+  </div>
+</header>
+
+<section id="verdict" data-od-id="verdict">
+  <div class="container">
+    <p class="eyebrow">01 — Verdict</p>
+    <h2 style="font-size:var(--text-3xl)">What I checked, and what I could not</h2>
+    <div class="grid grid-4" style="margin-top:40px">
+      <div class="card" data-od-id="stat-files"><div class="stat-num">388</div><p class="muted" style="margin:8px 0 0">Files audited — 100 Liquid, 35 JS (220 KB), 69 CSS (380 KB)</p></div>
+      <div class="card" data-od-id="stat-json"><div class="stat-num">0</div><p class="muted" style="margin:8px 0 0">JSON / schema parse errors across all templates and sections</p></div>
+      <div class="card" data-od-id="stat-liquid"><div class="stat-num">0</div><p class="muted" style="margin:8px 0 0">Unbalanced Liquid tags (if/for/unless/case) — hyphen-aware check</p></div>
+      <div class="card" data-od-id="stat-blockers"><div class="stat-num" style="color:var(--accent)">0 P0</div><p class="muted" style="margin:8px 0 0">Blocking defects found statically. 2 × P1, 4 × P2, 4 × P3.</p></div>
+    </div>
+    <div class="grid grid-2" style="margin-top:24px">
+      <div class="card" data-od-id="verified-list">
+        <h3 style="font-size:var(--text-xl);font-weight:360">Verified clean</h3>
+        <ul class="muted" style="margin:16px 0 0;padding-left:20px;line-height:1.7">
+          <li>All <span class="mono">asset_url</span> references resolve to real files in <span class="mono">assets/</span>.</li>
+          <li>No duplicate <span class="mono">customElements.define</span> — the <span class="mono">coffee-</span> / <span class="mono">cart-</span> prefix rule holds.</li>
+          <li>All three coffee templates reference sections that exist.</li>
+          <li>Only two Dawn files modified, exactly as <span class="mono">AGENTS.md</span> documents: <span class="mono">layout/theme.liquid</span> and <span class="mono">config/settings_schema.json</span>.</li>
+          <li>Gallery is already perf-sensible: first image eager + <span class="mono">fetchpriority="high"</span>, rest lazy, responsive <span class="mono">srcset</span>.</li>
+        </ul>
+      </div>
+      <div class="card" data-od-id="not-verified-list">
+        <h3 style="font-size:var(--text-xl);font-weight:360">Not verified — needs your machine</h3>
+        <ul class="muted" style="margin:16px 0 0;padding-left:20px;line-height:1.7">
+          <li><span class="mono">shopify theme check</span> — CLI is not installed in this environment.</li>
+          <li>Live render of metafield blocks, variant switching, and cart-drawer injection — needs <span class="mono">shopify theme dev</span> against a store.</li>
+          <li>Lighthouse / WebPageTest scores — needs a published preview URL.</li>
+          <li>Whether upstream Dawn has moved past 15.4.1 — no upstream remote is configured here.</li>
+        </ul>
+        <p class="meta" style="margin-top:16px">Treat every “pass” below as static only until Plan 1, Phase 0 runs.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="findings" data-od-id="findings">
+  <div class="container">
+    <p class="eyebrow">02 — Findings</p>
+    <h2 style="font-size:var(--text-3xl)">Ten findings, in priority order</h2>
+    <p class="lead" style="margin-top:16px">P1 = fix before live. P2 = fix in the next update cycle. P3 = hygiene / performance debt. Every finding names its file and line so it can be actioned without re-auditing.</p>
+    <div style="overflow-x:auto;margin-top:32px">
+    <table data-od-id="findings-table">
+      <thead><tr><th>Ref</th><th>Severity</th><th>Finding</th><th>Evidence</th><th>Fix owner</th></tr></thead>
+      <tbody>
+        <tr data-od-id="finding-f1"><td>F1</td><td><span class="pill pill--fail">P1</span></td><td><b>Stale merge comment contradicts the code.</b> A trailing comment claims the product form was rewritten to <span class="mono">form section.id</span>, but line 61 still uses <span class="mono">form 'product', product…</span>. HEAD commit is “Restore product form tag after merge” — the comment is the leftover, not the code.</td><td><span class="mono">sections/main-product-coffee.liquid:143–153</span> vs <span class="mono">:61</span></td><td>Plan 1 · Phase 1</td></tr>
+        <tr data-od-id="finding-f2"><td>F2</td><td><span class="pill pill--fail">P1</span></td><td><b>Roast meter may never render.</b> It receives the raw metafield object and does <span class="mono">level | plus: 0</span>. Integer metafields need <span class="mono">.value</span> first (per <span class="mono">AGENTS.md</span> itself). <span class="mono">coffee-tasting-notes</span> handles both forms; the roast meter does not.</td><td><span class="mono">snippets/coffee-roast-meter.liquid:7</span>, called at <span class="mono">main-product-coffee.liquid:94</span></td><td>Plan 1 · Phase 1 — confirm in <span class="mono">theme dev</span></td></tr>
+        <tr data-od-id="finding-f3"><td>F3</td><td><span class="pill pill--warn">P2</span></td><td><b>Invalid HTML:</b> <span class="mono">&lt;h2&gt;</span> inside <span class="mono">&lt;summary&gt;</span>. Summary permits phrasing content only; heading inside it breaks the document outline and can confuse screen readers.</td><td><span class="mono">snippets/coffee-brew-recommendations.liquid:8</span></td><td>Plan 1 · Phase 2</td></tr>
+        <tr data-od-id="finding-f4"><td>F4</td><td><span class="pill pill--warn">P2</span></td><td><b>Dead setting:</b> <span class="mono">media_size</span> is declared in the schema but never read anywhere — merchants will change it and see nothing happen. <span class="mono">picker_type</span> is used; <span class="mono">media_size</span> is not.</td><td><span class="mono">sections/main-product-coffee.liquid:112</span></td><td>Plan 1 · Phase 2</td></tr>
+        <tr data-od-id="finding-f5"><td>F5</td><td><span class="pill pill--warn">P2</span></td><td><b>Cart-drawer settings are hard-coded English</b> in the second “Cart drawer” group, while the rest of the schema uses <span class="mono">t:</span> keys. Non-English theme-editor users get untranslated labels.</td><td><span class="mono">config/settings_schema.json:1464+</span></td><td>Plan 1 · Phase 2</td></tr>
+        <tr data-od-id="finding-f6"><td>F6</td><td><span class="pill pill--warn">P2</span></td><td><b>Two Theme Check rules are disabled</b> globally (<span class="mono">MatchingTranslations</span>, <span class="mono">TemplateLength</span>). Understandable for a fork, but it masks exactly the class of problem F5 is.</td><td><span class="mono">.theme-check.yml</span></td><td>Plan 1 · Phase 2</td></tr>
+        <tr data-od-id="finding-f7"><td>F7</td><td><span class="pill pill--warn">P3</span></td><td><b>Hard-coded coffee browns/greens</b> break the documented “Dawn tokens only” rule — <span class="mono">#6f4e37 / #3e2723</span> shipping bar and roast gradient, <span class="mono">#4a7c4e</span> success gradient.</td><td><span class="mono">assets/cart-enhancements.css:44,50</span> · <span class="mono">assets/product-coffee.css:372</span></td><td>Plan 3 · Phase 1</td></tr>
+        <tr data-od-id="finding-f8"><td>F8</td><td><span class="pill">P3</span></td><td><b>Orphaned 175 KB <span class="mono">sparkle.gif</span></b> — no Liquid/JS reference anywhere. Delete or wire it up; it ships in every theme upload.</td><td><span class="mono">assets/sparkle.gif</span></td><td>Plan 2 · Phase 1</td></tr>
+        <tr data-od-id="finding-f9"><td>F9</td><td><span class="pill">P3</span></td><td><b>Cart-enhancement settings are not persisted in <span class="mono">settings_data.json</span>.</b> Only three <span class="mono">cart_*</span> keys are saved; the rest fall back to schema defaults. Safe today, but a future default change silently changes the live store.</td><td><span class="mono">config/settings_data.json</span></td><td>Plan 1 · Phase 2</td></tr>
+        <tr data-od-id="finding-f10"><td>F10</td><td><span class="pill">P3</span></td><td><b>No upstream remote, no local CI.</b> <span class="mono">git remote</span> shows only <span class="mono">origin</span> (the fork). Dawn updates can only be merged by hand; CI exists but depends on store secrets and cannot run here.</td><td><span class="mono">.github/workflows/ci.yml</span></td><td>Plan 1 · Phase 0</td></tr>
+      </tbody>
+    </table>
+    </div>
+  </div>
+</section>
+
+<section id="plans" data-od-id="plans">
+  <div class="container">
+    <p class="eyebrow">03 — The three plans</p>
+    <h2 style="font-size:var(--text-3xl)">Pick a plan. Work it top to bottom.</h2>
+    <p class="lead" style="margin-top:16px">Plan 1 unblocks a safe release. Plan 2 only starts after a baseline exists — optimizing blind is how themes get slower while looking faster. Plan 3 builds the coffee identity on top of both, using new files only, per the fork’s own rule.</p>
+
+    <div class="tabs" role="tablist" data-od-id="plan-tabs">
+      <button class="tab" role="tab" aria-selected="true" data-plan="plan1" data-od-id="tab-plan1">Plan 1 · Updates</button>
+      <button class="tab" role="tab" aria-selected="false" data-plan="plan2" data-od-id="tab-plan2">Plan 2 · Performance</button>
+      <button class="tab" role="tab" aria-selected="false" data-plan="plan3" data-od-id="tab-plan3">Plan 3 · Coffee identity</button>
+    </div>
+
+    <div class="panel active" id="plan1" data-od-id="panel-plan1">
+      <h3 style="font-size:var(--text-2xl);font-weight:330">Plan 1 — Necessary updates</h3>
+      <p class="muted" style="margin-top:12px">Goal: a draft theme that passes Theme Check, renders every coffee block, and can absorb the next Dawn release without a merge fight.</p>
+      <div style="margin-top:32px">
+        <div class="phase active" data-od-id="plan1-phase0">
+          <h4>Phase 0 — Establish the gate (half a day)</h4>
+          <ul>
+            <li><b>Add an upstream remote</b> and record the exact Dawn version being forked from, so future pulls are a command, not an archaeology project. (F10)</li>
+            <li><b>Install the Shopify CLI</b> and run <span class="mono">shopify theme check</span> — this is the only authoritative Liquid/schema validator; my static checks are a useful proxy, not a substitute.</li>
+            <li><b>Push an unpublished draft</b> and open Home, one coffee product (all five metafields set), a collection with sidebar filters, and the cart drawer. Screenshot each; these become the regression set.</li>
+            <li><b>Acceptance:</b> Theme Check clean or every remaining warning triaged in writing; regression screenshots saved.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan1-phase1">
+          <h4>Phase 1 — Fix the two P1s (hours)</h4>
+          <ul>
+            <li><b>Delete the stale comment</b> at the foot of <span class="mono">main-product-coffee.liquid</span> — the restored form tag is correct; the comment describing the rejected rewrite is not. (F1)</li>
+            <li><b>Fix the roast meter</b> to read <span class="mono">level.value</span> (guarded, like tasting notes), then verify Light→Dark captions in <span class="mono">theme dev</span> with <span class="mono">roast_level</span> 1–5. (F2)</li>
+            <li><b>Acceptance:</b> roast meter renders for all five values; no Liquid errors in the browser console on the coffee product template.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan1-phase2">
+          <h4>Phase 2 — P2 hardening (one session)</h4>
+          <ul>
+            <li><b>Replace the <span class="mono">&lt;h2&gt;</span> in <span class="mono">&lt;summary&gt;</span></b> with a styled <span class="mono">&lt;span&gt;</span>; keep the heading in the document outline only. (F3)</li>
+            <li><b>Wire <span class="mono">media_size</span> or delete it</b> — wire it if gallery sizing is wanted; otherwise remove the setting so the editor stops promising a control that does nothing. (F4)</li>
+            <li><b>Translate the “Cart drawer” group</b> via <span class="mono">t:</span> keys in <span class="mono">en.default.schema.json</span>, then re-enable <span class="mono">MatchingTranslations</span>. (F5, F6)</li>
+            <li><b>Persist current <span class="mono">cart_*</span> values</b> into <span class="mono">settings_data.json</span> so schema-default changes can’t silently alter the store. (F9)</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan1-phase3">
+          <h4>Phase 3 — Release discipline</h4>
+          <ul>
+            <li><b>Draft → preview → publish</b> only; never edit the live theme. Re-run the Phase 0 screenshot set after every upstream pull and re-apply the two documented edits to <span class="mono">layout/theme.liquid</span> / <span class="mono">settings_schema.json</span>.</li>
+            <li><b>Acceptance:</b> one clean upstream merge in a branch, with a written note if the cart-drawer mount had to be re-applied.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel" id="plan2" data-od-id="panel-plan2">
+      <h3 style="font-size:var(--text-2xl);font-weight:330">Plan 2 — Performance improvements</h3>
+      <p class="muted" style="margin-top:12px">Goal: prove the theme is fast before changing it. The good news first — scripts already defer, secondary CSS already uses the print-media swap, and the gallery already prioritizes its first image. The remaining wins are measurement, then diet, then cart overhead.</p>
+      <div style="margin-top:32px">
+        <div class="phase active" data-od-id="plan2-phase0">
+          <h4>Phase 0 — Baseline or it didn’t happen</h4>
+          <ul>
+            <li><b>Record Lighthouse</b> (mobile + desktop) for Home, coffee product, collection, cart drawer — against the unpublished draft. Set budgets: LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms on a mid-tier Moto device.</li>
+            <li><b>Record payload:</b> total JS/CSS per template. Current ceiling: 220 KB JS + 380 KB CSS shipped across the theme; measure what a single page actually loads.</li>
+            <li><b>Acceptance:</b> a baseline table in the repo (e.g. <span class="mono">docs/perf-baseline.md</span>) — no optimization work starts before this exists.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan2-phase1">
+          <h4>Phase 1 — Quick wins, no risk</h4>
+          <ul>
+            <li><b>Delete <span class="mono">sparkle.gif</span></b> (175 KB, unreferenced). Audit the other 87 images the same way. (F8)</li>
+            <li><b>Hero image:</b> confirm the <span class="mono">index.coffee.json</span> banner serves a 1600 px-wide derivative with <span class="mono">fetchpriority="high"</span> — it is the LCP element on the homepage.</li>
+            <li><b>Confirm <span class="mono">cart-enhancements.css</span></b> stays behind the print-media swap (it does in <span class="mono">layout/theme.liquid:267</span>) and is not promoted to a blocking <span class="mono">stylesheet_tag</span>.</li>
+            <li><b>Acceptance:</b> baseline re-run shows no LCP regression and a smaller theme upload.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan2-phase2">
+          <h4>Phase 2 — JavaScript &amp; CSS diet</h4>
+          <ul>
+            <li><b>Gate page-specific JS:</b> <span class="mono">global.js</span> (42.8 KB) loads everywhere; audit which of its components each template actually uses and defer the rest behind template checks.</li>
+            <li><b>Cart overhead:</b> the MutationObserver + <span class="mono">/cart.js</span> refresh on drawer open is documented, debounced, and self-filtering — measure it in the drawer-open trace before touching it. Only optimize if it shows up in INP.</li>
+            <li><b>Recommendations fetch</b> is already gated on cart-product-set changes; verify with the network tab that quantity-only changes don’t refetch.</li>
+            <li><b>Acceptance:</b> per-template JS payload reduced, with Lighthouse INP/LCP at or better than baseline.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan2-phase3">
+          <h4>Phase 3 — Guard it</h4>
+          <ul>
+            <li><b>Keep the Lighthouse CI job</b> in <span class="mono">.github/workflows/ci.yml</span> green and add the perf baseline to the release checklist in Plan 1, Phase 3.</li>
+            <li><b>Acceptance:</b> every release compares against the baseline table; regressions block publication.</li>
+          </ul>
+        </div>
+    </div>
+    </div>
+
+    <div class="panel" id="plan3" data-od-id="panel-plan3">
+      <h3 style="font-size:var(--text-2xl);font-weight:330">Plan 3 — Coffee-theme customization</h3>
+      <p class="muted" style="margin-top:12px">Goal: deepen the identity that already exists — brew picker, roast meter, tasting notes, cart cross-sell — without ever editing a Dawn file. New sections, new snippets, new assets; the two existing exceptions stay the only exceptions.</p>
+      <div style="margin-top:32px">
+        <div class="phase active" data-od-id="plan3-phase1">
+          <h4>Phase 1 — Brand tokens first (before any new UI)</h4>
+          <ul>
+            <li><b>Promote the hard-coded browns/greens</b> (<span class="mono">#6f4e37</span>, <span class="mono">#3e2723</span>, <span class="mono">#4a7c4e</span>) into one named custom property set, applied in the coffee CSS files only — the approach <span class="mono">AGENTS.md</span> already prescribes. (F7)</li>
+            <li><b>Define a coffee color scheme</b> in the theme editor (warm dark + coffee accent) so merchants can apply the identity per section instead of it being baked into components.</li>
+            <li><b>Acceptance:</b> zero hard-coded hex in coffee CSS; switching the scheme visibly re-themes the product page.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan3-phase2">
+          <h4>Phase 2 — Product page depth</h4>
+          <ul>
+            <li><b>Roast-date freshness:</b> new <span class="mono">coffee-roast-date</span> metafield (date) + a small snippet showing “Roasted 3 days ago” — coffee’s strongest trust signal, and it needs no Dawn edit.</li>
+            <li><b>Grind selector as a variant option</b> (Whole bean / Espresso / Pour over / French press) so brew-method metafield data and the picker stop being separate stories.</li>
+            <li><b>Subscription toggle</b> on <span class="mono">main-product-coffee</span> via Shopify’s selling-plan API — one-time vs. weekly/monthly, with the shipping bar already in the drawer telling the truth about thresholds.</li>
+            <li><b>Acceptance:</b> a product with all metafields renders freshness, grind, and subscription on one page; a product without them degrades exactly like today.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan3-phase3">
+          <h4>Phase 3 — Discovery &amp; content</h4>
+          <ul>
+            <li><b>Brew-guide pages:</b> a <span class="mono">page.brew-guide.json</span> template + a <span class="mono">brew-guide</span> section (ratio, grind, temperature, time) fed from the same <span class="mono">brew_methods</span> vocabulary as the picker — casing rule in <span class="mono">AGENTS.md</span> applies unchanged.</li>
+            <li><b>Origin stories:</b> reuse <span class="mono">featured-blog</span> / <span class="mono">image-with-text</span> for farm posts; add an <span class="mono">origin</span> filter check so every homepage claim (“Dominican Republic, Honduras, Colombia”) is backed by a real filtered collection.</li>
+            <li><b>Collection polish:</b> extend <span class="mono">collection-coffee.css</span> with roast-level and tasting-note filter styling only — filters stay admin-defined.</li>
+            <li><b>Acceptance:</b> every link in <span class="mono">index.coffee.json</span> resolves to a live collection or page; no dead handles.</li>
+          </ul>
+        </div>
+        <div class="phase" data-od-id="plan3-phase4">
+          <h4>Phase 4 — Prove the identity</h4>
+          <ul>
+            <li><b>Document each new metafield</b> in the README table as it lands (Plan 1, Phase 0 gate applies: no metafield ships without its definition documented).</li>
+            <li><b>Acceptance:</b> a new contributor can add a brew method by following the AGENTS.md decision trees without touching a Dawn file.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="gates" data-od-id="gates">
+  <div class="container">
+    <p class="eyebrow">04 — Release gates</p>
+    <h2 style="font-size:var(--text-3xl)">Tick these before publishing. No exceptions.</h2>
+    <p class="lead" style="margin-top:16px">Stored in this browser only — the checklist resets per device, which is fine: it is a release ritual, not a database.</p>
+    <div class="progress" data-od-id="gate-progress"><span id="gateBar"></span></div>
+    <p class="meta" id="gateCount" data-od-id="gate-count">0 of 7 gates passed</p>
+    <div style="margin-top:24px" data-od-id="gate-list">
+      <div class="check"><input type="checkbox" id="g1" data-gate><label for="g1"><b>Theme Check clean</b> — <span class="mono">shopify theme check</span> run on the exact commit being published.</label></div>
+      <div class="check"><input type="checkbox" id="g2" data-gate><label for="g2"><b>Draft preview signed off</b> — Home, coffee product (all metafields), collection, cart drawer, mobile widths.</label></div>
+      <div class="check"><input type="checkbox" id="g3" data-gate><label for="g3"><b>P1s closed</b> — stale form comment removed; roast meter verified at levels 1–5.</label></div>
+      <div class="check"><input type="checkbox" id="g4" data-gate><label for="g4"><b>Cart settings in sync</b> — free-shipping threshold and delivery windows match Settings → Shipping.</label></div>
+      <div class="check"><input type="checkbox" id="g5" data-gate><label for="g5"><b>Perf baseline re-run</b> — LCP ≤ 2.5 s, CLS ≤ 0.1, INP ≤ 200 ms, or the regression is documented and accepted.</label></div>
+      <div class="check"><input type="checkbox" id="g6" data-gate><label for="g6"><b>Metafields documented</b> — every new <span class="mono">coffee.*</span> key is in the README table and defined in admin.</label></div>
+      <div class="check"><input type="checkbox" id="g7" data-gate><label for="g7"><b>Upstream merge note</b> — if Dawn was pulled, the two exception files were re-checked.</label></div>
+    </div>
+  </div>
+</section>
+
+<footer style="padding:40px 0;border-top:1px solid var(--border)" data-od-id="footer">
+  <div class="container" style="display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap">
+    <p class="muted" style="margin:0">Drifting Drams · Dawn 15.4.1 fork · Static audit only — live gates pending Plan 1, Phase 0.</p>
+    <p class="meta" style="margin:0">Sources: AGENTS.md, README.md, layout/theme.liquid, config/settings_schema.json, sections/main-product-coffee.liquid, assets/cart-enhancements.js, templates/*.coffee.json</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+  var tabs=document.querySelectorAll('.tab'), panels=document.querySelectorAll('.panel');
+  function select(id){
+    tabs.forEach(function(t){ t.setAttribute('aria-selected', t.dataset.plan===id ? 'true':'false'); });
+    panels.forEach(function(p){ p.classList.toggle('active', p.id===id); });
+    try{ localStorage.setItem('dd-plan-tab', id); }catch(e){}
+  }
+  tabs.forEach(function(t){ t.addEventListener('click', function(){ select(t.dataset.plan); }); });
+  try{ var saved=localStorage.getItem('dd-plan-tab'); if(saved && document.getElementById(saved)) select(saved); }catch(e){}
+  var gates=document.querySelectorAll('[data-gate]'), bar=document.getElementById('gateBar'), count=document.getElementById('gateCount');
+  function update(){
+    var done=0; gates.forEach(function(g){ if(g.checked) done++; try{ localStorage.setItem('dd-gate-'+g.id, g.checked?'1':'0'); }catch(e){} });
+    bar.style.width=(done/gates.length*100)+'%'; count.textContent=done+' of '+gates.length+' gates passed';
+  }
+  gates.forEach(function(g){ g.addEventListener('change', update); try{ if(localStorage.getItem('dd-gate-'+g.id)==='1') g.checked=true; }catch(e){} });
+  update();
+})();
+</script>
+</body>
+</html>

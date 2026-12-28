@@ -1,0 +1,14 @@
+/* ============================================================
+   Drifting Drams — coffee brand tokens (single source of truth)
+   Loaded by sections/main-product-coffee.liquid and, when the
+   cart type is "drawer", by layout/theme.liquid before
+   cart-enhancements.css. Coffee CSS must use these variables,
+   never hard-coded hex values (AGENTS.md: CSS tokens rule).
+   ============================================================ */
+
+:root {
+  --coffee-roast-light: #6f4e37;
+  --coffee-roast-dark: #3e2723;
+  --coffee-leaf: #4a7c4e;
+  --coffee-leaf-dark: #2d5530;
+}
