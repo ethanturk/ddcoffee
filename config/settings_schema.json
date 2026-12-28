@@ -1468,70 +1468,70 @@
     ]
   },
   {
-    "name": "Cart drawer",
+    "name": "t:settings_schema.cart_drawer_enhancements.name",
     "settings": [
       {
         "type": "header",
-        "content": "Free shipping bar"
+        "content": "t:settings_schema.cart_drawer_enhancements.free_shipping_bar"
       },
       {
         "type": "checkbox",
         "id": "cart_show_shipping_bar",
-        "label": "Show free shipping progress",
+        "label": "t:settings_schema.cart_drawer_enhancements.show_shipping_bar.label",
         "default": true
       },
       {
         "type": "number",
         "id": "cart_shipping_threshold",
-        "label": "Free shipping threshold (in store currency, no symbol)",
+        "label": "t:settings_schema.cart_drawer_enhancements.shipping_threshold.label",
         "default": 50,
-        "info": "Must be kept in sync with your actual shipping config in Settings → Shipping."
+        "info": "t:settings_schema.cart_drawer_enhancements.shipping_threshold.info"
       },
       {
         "type": "header",
-        "content": "Cross-sell"
+        "content": "t:settings_schema.cart_drawer_enhancements.cross_sell"
       },
       {
         "type": "checkbox",
         "id": "cart_show_upsell",
-        "label": "Show \"pairs well with\" recommendations",
+        "label": "t:settings_schema.cart_drawer_enhancements.show_upsell.label",
         "default": true
       },
       {
         "type": "collection",
         "id": "cart_upsell_collection",
-        "label": "Fallback upsell collection",
-        "info": "Used when Shopify's recommendations API returns nothing for the cart."
+        "label": "t:settings_schema.cart_drawer_enhancements.upsell_collection.label",
+        "info": "t:settings_schema.cart_drawer_enhancements.upsell_collection.info"
       },
       {
         "type": "header",
-        "content": "Estimated delivery"
+        "content": "t:settings_schema.cart_drawer_enhancements.estimated_delivery"
       },
       {
         "type": "checkbox",
         "id": "cart_show_ship_estimate",
-        "label": "Show estimated delivery date",
+        "label": "t:settings_schema.cart_drawer_enhancements.show_ship_estimate.label",
         "default": true
       },
       {
         "type": "paragraph",
-        "content": "These values mirror what's configured in Settings → Shipping and delivery → Estimated delivery dates (Manual). Keep them in sync so the cart shows the same date range customers see at checkout."
+        "content": "t:settings_schema.cart_drawer_enhancements.estimated_delivery_info"
       },
       {
         "type": "range",
         "id": "cart_fulfillment_days",
-        "label": "Fulfillment time (business days)",
+        "label": "t:settings_schema.cart_drawer_enhancements.fulfillment_days.label",
         "min": 0,
         "max": 10,
         "step": 1,
         "default": 1,
         "unit": "days",
-        "info": "How long from order to ship. Same as Shopify's fulfillment time setting."
+        "info": "t:settings_schema.cart_drawer_enhancements.fulfillment_days.info"
       },
       {
         "type": "range",
         "id": "cart_transit_min_days",
-        "label": "Transit time min (business days)",
+        "label": "t:settings_schema.cart_drawer_enhancements.transit_min_days.label",
         "min": 1,
         "max": 14,
         "step": 1,
@@ -1541,7 +1541,7 @@
       {
         "type": "range",
         "id": "cart_transit_max_days",
-        "label": "Transit time max (business days)",
+        "label": "t:settings_schema.cart_drawer_enhancements.transit_max_days.label",
         "min": 1,
         "max": 21,
         "step": 1,

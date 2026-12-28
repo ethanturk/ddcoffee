@@ -322,8 +322,23 @@
   display: none;
 }
 
-.product-coffee__brew-summary h2 {
+.product-coffee__brew-summary-title {
   margin: 0;
+}
+
+/* Gallery size (media_size setting) — caps rendered width only; images stay fluid. */
+.product-coffee__gallery--small .product-coffee__gallery-main {
+  max-width: 480px;
+  margin-inline: auto;
+}
+
+.product-coffee__gallery--medium .product-coffee__gallery-main {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.product-coffee__gallery--large .product-coffee__gallery-main {
+  max-width: none;
 }
 
 .product-coffee__brew-icon {
@@ -369,11 +384,23 @@
 }
 
 .roast-meter__bean--filled {
-  background: linear-gradient(180deg, #6f4e37 0%, #3e2723 100%);
+  background: linear-gradient(180deg, var(--coffee-roast-light) 0%, var(--coffee-roast-dark) 100%);
 }
 
 .roast-meter__caption {
   color: rgba(var(--color-foreground), 0.7);
+}
+
+.product-coffee__roast-date {
+  margin: 0.75rem 0 0;
+  font-size: 0.875rem;
+  color: var(--coffee-roast-light);
+  font-weight: 600;
+}
+
+.product-coffee__roast-date-full {
+  color: rgba(var(--color-foreground), 0.65);
+  font-weight: 400;
 }
 
 /* ---------- Utilities (scoped) ---------- */

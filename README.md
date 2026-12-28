@@ -20,6 +20,8 @@ Custom files added (no Dawn files modified):
 | `templates/product.coffee.json` | Alternate product template — assign per-product in admin |
 | `templates/index.coffee.json` | Alternate homepage — set as homepage via theme editor |
 | `templates/collection.coffee.json` | Alternate collection template with sidebar filters |
+| `assets/coffee-tokens.css` | Single source of coffee brand colors (`--coffee-*`); loaded by the product section and the cart-drawer block |
+| `sections/brew-guide.liquid` + `templates/page.brew-guide.json` | Brew-guide page (ratio, grind, temperature, time) in the coffee color scheme (`scheme-3`, warm dark) |
 
 The original `templates/product.json`, `templates/index.json`, and `templates/collection.json` are untouched, so the stock Dawn versions remain available as fallbacks.
 
@@ -47,6 +49,7 @@ Settings → Custom data → Products → Add definition. Create these under nam
 | `tasting_notes` | Single line text — list of values | Product page chips |
 | `brew_recommendations` | Rich text | Product page collapsible block |
 | `roast_level` | Integer (1–5) | Product page roast meter |
+| `roast_date` | Date | Product page freshness ("Roasted N days ago") |
 | `brew_methods` | Single line text — list of values | Collection filter |
 
 For decaf, use a product tag `decaf` rather than a metafield — it reads better in the filter UI and is easier to manage in admin (no definition needed, just add the tag to the product).

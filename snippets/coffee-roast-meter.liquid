@@ -3,8 +3,10 @@
   Renders a visual scale from light to dark roast.
 {% endcomment %}
 
-{%- assign roast = level | plus: 0 -%}
-{%- if roast > 0 -%}
+{%- comment -%} Integer metafields arrive wrapped; .value unwraps, bare value falls back. {%- endcomment -%}
+{%- assign roast_source = level.value | default: level -%}
+{%- assign roast = roast_source | plus: 0 -%}
+{%- if roast >= 1 and roast <= 5 -%}
   <div class="roast-meter" aria-label="Roast level {{ roast }} of 5">
     <span class="roast-meter__label">Roast</span>
     <div class="roast-meter__scale">

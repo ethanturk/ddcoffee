@@ -1,0 +1,19 @@
+{
+  "version": 1,
+  "kind": "html",
+  "title": "shopify-theme-validation-plans.html",
+  "entry": "shopify-theme-validation-plans.html",
+  "renderer": "html",
+  "status": "complete",
+  "exports": [
+    "html",
+    "pdf",
+    "zip"
+  ],
+  "createdAt": "2026-12-24T07:36:16.424Z",
+  "updatedAt": "2026-12-24T07:36:16.424Z",
+  "metadata": {
+    "inferred": true,
+    "reconciled": true
+  }
+}
